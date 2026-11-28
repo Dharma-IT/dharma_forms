@@ -207,6 +207,18 @@ test('failed meeting transfer reports partial success and same-owner retry repai
   assert.equal(event.Owner.id, '80')
 })
 
+test('online host handoff is blocked before any deal or event mutation, including links already missing', async () => {
+  for (const online of [{ $meeting_details: { joinmeeting_url: 'https://meeting.zoho.com/join?key=123' } }, { Venue: 'Online Meeting via Zoho Meeting', $meeting_details: null }, { Online_Meeting: true }, { Owner: { id: '80' }, Venue: 'Online Meeting via Zoho Meeting', $meeting_details: null }]) {
+    const event = { id: '901', Owner: { id: '70' }, Related_To: { id: '20' }, $related_module: 'Deals', ...online }
+    await assert.rejects(changeStageDealOwner({ ...input(), ownerId: '80' }, async (path, method = 'GET') => {
+      assert.equal(method, 'GET', 'No writes before online host safety is established')
+      if (path.startsWith('Pipelines/20/Events?')) return { data: [{ id: event.id }] }
+      if (path === 'Events/901') return { data: [event] }
+      return { data: [{ ...raw, Owner: { id: '70' } }] }
+    }, async () => metadata, async () => [{ id: '80' }]), /Owner change stopped.*replacement link cannot yet be guaranteed/)
+  }
+})
+
 test('ownership changes reject paid deals, stale records, unrelated contacts and inactive owners before writes', async () => {
   for (const [recordChange, inputChange, error] of [
     [{ Stage: 'PAID' }, {}, /already paid/],

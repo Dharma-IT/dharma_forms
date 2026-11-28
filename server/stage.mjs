@@ -4,6 +4,12 @@ import { isManagedCalendarBlock } from './calendar-blocks.mjs'
 import { getBiginUsers } from './teams.mjs'
 
 const pending = new Set()
+const isOnlineAppointment = event => Boolean(event.$meeting_details || event.Online_Meeting || /zoho\s*meeting|online\s*meeting/i.test(event.Venue || ''))
+function assertSafeMeetingHandoff(event, ownerId) {
+  // Updating Events.Owner can delete the conferencing session. Until a native
+  // transfer that returns a working link is available, do not invalidate it.
+  if (isOnlineAppointment(event) && (event.Owner?.id !== ownerId || !event.$meeting_details?.joinmeeting_url || !event.$meeting_details?.startmeeting_url)) throw new Error('Owner change stopped: this deal has an online appointment. Transferring its host can invalidate the Zoho Meeting link, and a replacement link cannot yet be guaranteed. No ownership changes were made. Set up and verify the new host and meeting link in Bigin before changing this deal owner.')
+}
 const isPaidStage = stage => typeof stage === 'string' && stage.trim().toUpperCase() === 'PAID'
 const assertId = id => { if (typeof id !== 'string' || !/^\d+$/.test(id)) throw new Error('Select a valid CRM record.') }
 const choices = field => (field?.pick_list_values || []).filter(v => v.actual_value && v.actual_value !== '-None-').map(v => ({ value: v.actual_value, label: v.display_value || v.actual_value }))
@@ -161,6 +167,14 @@ export async function changeStageDealOwner(input, request = biginRequest, loadMe
     if (typeof input.version !== 'string' || input.version !== current.version) throw new Error('This deal changed since it was opened. Reload it before changing its owner.')
     if (!users.some(user => user.id === input.ownerId)) throw new Error('Select an active Bigin user.')
     const meetings = await dealMeetings(input.id, request)
+    // Related-list fields omit conferencing data: read every full event before
+    // writing the deal, so a blocked handoff does not leave partial changes.
+    for (const meeting of meetings) {
+      const event = (await request(`Events/${meeting.id}`)).data?.[0]
+      if (!event || event.$event_cancelled || isManagedCalendarBlock(event)) continue
+      if (event.Related_To?.id !== input.id || !['Deals', 'Pipelines'].includes(event.$related_module || event.$se_module)) throw new Error('The meeting connection changed. Refresh before changing the owner.')
+      assertSafeMeetingHandoff(event, input.ownerId)
+    }
     const saved = await request('Pipelines', 'PUT', { data: [{ id: input.id, Owner: { id: input.ownerId } }], trigger: [] })
     if (saved.data?.[0]?.code !== 'SUCCESS') throw new Error('Bigin did not confirm the owner change. Reload the deal before retrying.')
     const fresh = await getStageDeal(input.id, request, loadMetadata)
@@ -174,6 +188,7 @@ export async function changeStageDealOwner(input, request = biginRequest, loadMe
         if (!event || event.$event_cancelled || isManagedCalendarBlock(event)) continue
         if (event.Related_To?.id !== input.id || !['Deals', 'Pipelines'].includes(event.$related_module || event.$se_module)) throw new Error('The meeting connection changed.')
         if (event.Owner?.id === input.ownerId) continue
+        assertSafeMeetingHandoff(event, input.ownerId)
         const result = await request(`Events/${event.id}`, 'PUT', { data: [{ id: event.id, Owner: { id: input.ownerId } }], trigger: [] })
         if (result.data?.[0]?.code !== 'SUCCESS') throw new Error('Meeting transfer was not confirmed.')
         const savedEvent = (await request(`Events/${event.id}`)).data?.[0]
