@@ -26,41 +26,11 @@ function minute(value: string, day: string) {
   return Number(parts.find(part => part.type === 'hour')?.value) * 60 + Number(parts.find(part => part.type === 'minute')?.value)
 }
 function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEvent; owner?: Person; onClose: () => void; onChanged: () => void }) {
-  const localTime = (value: string) => {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(value))
-    const part = (type: string) => parts.find(p => p.type === type)?.value
-    return `${part('year')}-${part('month')}-${part('day')}T${part('hour')}:${part('minute')}`
-  }
-  const [editingTime, setEditingTime] = useState(false)
-  const [start, setStart] = useState(() => localTime(event.start))
-  const [end, setEnd] = useState(() => localTime(event.end))
-  const [rescheduling, setRescheduling] = useState(false)
-  const [scheduleError, setScheduleError] = useState('')
-  const [scheduleWarning, setScheduleWarning] = useState('')
-  async function rescheduleMeeting(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault(); setRescheduling(true); setScheduleError(''); setScheduleWarning('')
-    try {
-      const response = await authenticatedFetch(`/api/calendar/meetings/${event.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: event.version, ownerId: event.ownerId, start, end }) })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Could not reschedule this meeting.')
-      if (result.warning) { setScheduleWarning(result.warning); return }
-      onChanged()
-    } catch (reason) { setScheduleError(reason instanceof Error ? reason.message : 'Could not reschedule this meeting.') }
-    finally { setRescheduling(false) }
-  }
-  const [confirmCancel, setConfirmCancel] = useState(false)
-  const [cancelling, setCancelling] = useState(false)
-  const [cancelError, setCancelError] = useState('')
-  async function cancelMeeting() {
-    setCancelling(true); setCancelError('')
-    try {
-      const response = await authenticatedFetch(`/api/calendar/meetings/${event.id}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: event.version, ownerId: event.ownerId }) })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Could not cancel this meeting.')
-      onChanged()
-    } catch (reason) { setCancelError(reason instanceof Error ? reason.message : 'Could not cancel this meeting.') }
-    finally { setCancelling(false) }
-  }
+  const biginHome = 'https://bigin.zoho.com/bigin/org945767910/Home'
+  const eventUrl = `${biginHome}#/events/${encodeURIComponent(event.id)}`
+  const dealUrl = event.relatedId && ['Deals', 'Pipelines'].includes(event.relatedModule || '')
+    ? `${biginHome}#/deals/${encodeURIComponent(event.relatedId)}?section=activities`
+    : null
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const element = dialog.current
@@ -82,17 +52,8 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
       </dl>
 
       {!event.editableBlock && <section className="meeting-cancel">
-        {editingTime ? <form className="calendar-block-form" onSubmit={rescheduleMeeting}>
-          <p>Choose the new start and end in Eastern Time (New York). The linked deal?s evaluation date and hour will also update.</p>
-          <fieldset disabled={rescheduling || Boolean(scheduleWarning)}><label>Start<input type="datetime-local" required value={start} onChange={e => setStart(e.target.value)} /></label><label>End<input type="datetime-local" required value={end} onChange={e => setEnd(e.target.value)} /></label>
-          <div className="block-edit-actions"><button type="submit">{rescheduling ? 'Saving...' : 'Save new time'}</button><button type="button" onClick={() => setEditingTime(false)}>Keep current time</button></div></fieldset>
-          {scheduleError && <p role="alert" className="block-edit-error">{scheduleError}</p>}
-          {scheduleWarning && <><p role="alert" className="block-edit-error">{scheduleWarning}</p><button type="button" className="block-edit-button" onClick={onChanged}>Refresh meeting</button></>}
-        </form> : !confirmCancel && <button type="button" className="block-edit-button" onClick={() => { setEditingTime(true); setConfirmCancel(false) }}>Reschedule meeting</button>}
-        {!editingTime && <>
-        {confirmCancel ? <><p>Cancel this meeting? This removes the meeting from Bigin. The deal remains unchanged. Attendee notifications are not guaranteed; notify the client separately.</p><div className="block-edit-actions"><button type="button" disabled={cancelling} onClick={cancelMeeting}>{cancelling ? 'Cancelling...' : 'Confirm cancellation'}</button><button type="button" disabled={cancelling} onClick={() => setConfirmCancel(false)}>Keep meeting</button></div></> : <button type="button" className="cancel-meeting-button" onClick={() => setConfirmCancel(true)}>Cancel meeting</button>}
-        </>}
-        {cancelError && <p role="alert" className="block-edit-error">{cancelError}</p>}
+        <p>Open this appointment in Bigin to reschedule, cancel, or delete it.</p>
+        <div className="event-bigin-actions"><a className="block-edit-button" href={eventUrl} target="_blank" rel="noopener noreferrer">Open event in Bigin <span aria-hidden="true">&#8599;</span></a>{dealUrl && <a href={dealUrl} target="_blank" rel="noopener noreferrer">Open deal activities <span aria-hidden="true">&#8599;</span></a>}</div>
       </section>}
       {event.editableBlock && owner && <CalendarBlockEditor block={event} teams={owner.teams} onChanged={onChanged} />}
     </article>

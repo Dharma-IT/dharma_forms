@@ -27,7 +27,7 @@ if(!apply)process.exit(0);
 let completed=0,attempted=0;
 const contactGroups=new Map();for(const row of ready){const groupKey=row.contact.target?.id||row.contact.source.id;if(!contactGroups.has(groupKey))contactGroups.set(groupKey,[]);contactGroups.get(groupKey).push(row)}
 const pendingGroups=[...contactGroups.values()];let nextGroup=0;
-async function runWorker(){while(nextGroup<pendingGroups.length){const group=pendingGroups[nextGroup++];for(const row of group){const id=row.meeting.id;if(ledger.meetings[id]?.status==='verified'){completed++;continue}if(attempted>=limit)break;attempted++;
+async function runWorker(){while(nextGroup<pendingGroups.length){const group=pendingGroups[nextGroup++];for(const row of group){const id=row.meeting.id;if(ledger.meetings[id]?.status==='deleted-by-user')continue;if(ledger.meetings[id]?.status==='verified'){completed++;continue}if(attempted>=limit)break;attempted++;
 try{
  const p=row.meeting.properties,dp=row.sourceDeal.properties,cp=row.contact.source.properties;
  const currentSource=await hubMeeting(id);assert.equal(currentSource.hs_meeting_outcome,'SCHEDULED','Source meeting is no longer scheduled');for(const f of ['hs_meeting_start_time','hs_meeting_end_time','hubspot_owner_id'])assert.equal(currentSource[f],p[f],'Source meeting changed: '+f);
@@ -63,4 +63,4 @@ try{
 }
 }}
 await Promise.all(Array.from({length:Number(process.env.MEETING_MIGRATION_CONCURRENCY||1)},()=>runWorker()));
-const summary={completedAt:new Date().toISOString(),verified:Object.values(ledger.meetings).filter(r=>r.status==='verified').length,executionReview:Object.entries(ledger.meetings).filter(([,r])=>r.status!=='verified'),plannedReview:results.filter(r=>r.status==='review').length,excluded:results.filter(r=>r.status.startsWith('excluded')).length,created:Object.values(ledger.objects).filter(r=>r.state==='created').reduce((a,r)=>(a[r.module.endsWith('/Notes')?'Notes':r.module]=(a[r.module.endsWith('/Notes')?'Notes':r.module]||0)+1,a),{})};await writeFile(root+'/'+planName+'-execution-summary.json',JSON.stringify(summary,null,2));console.log(JSON.stringify(summary));
+const summary={completedAt:new Date().toISOString(),verified:Object.values(ledger.meetings).filter(r=>r.status==='verified').length,executionReview:Object.entries(ledger.meetings).filter(([,r])=>!['verified','deleted-by-user'].includes(r.status)),plannedReview:results.filter(r=>r.status==='review').length,excluded:results.filter(r=>r.status.startsWith('excluded')).length,created:Object.values(ledger.objects).filter(r=>r.state==='created').reduce((a,r)=>(a[r.module.endsWith('/Notes')?'Notes':r.module]=(a[r.module.endsWith('/Notes')?'Notes':r.module]||0)+1,a),{})};await writeFile(root+'/'+planName+'-execution-summary.json',JSON.stringify(summary,null,2));console.log(JSON.stringify(summary));

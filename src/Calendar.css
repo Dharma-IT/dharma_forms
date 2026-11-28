@@ -173,3 +173,6 @@
 .meeting-cancel { border-top: 1px solid #cbd9d0; margin-top: 24px; padding-top: 18px; font-size: 14px; line-height: 1.6; }
 .cancel-meeting-button { padding: 10px 16px; border: 1px solid #9c3d30; border-radius: 8px; color: #8b3025; background: #fff5f2; cursor: pointer; font: inherit; }
 .event-related-id { display: block; }
+.event-bigin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.event-bigin-actions a { color: #003d2b; }
+.event-bigin-actions .block-edit-button { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
