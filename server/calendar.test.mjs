@@ -60,7 +60,7 @@ test('other firstname forms logins match only a unique Bigin first name', async 
     : calendarRequest(path)
   assert.deepEqual(await getCalendar('2026-11-30', { email: 'nutri@dharma.com' }, ambiguousRequest, calendarMembers), { people: [], events: [] })
 })
-test('Ana and Paula see their own and Nutri calendars, excluding other Sellers and CS', async () => {
+test('Ana and Paula see only their own calendar, excluding other Nutri, Sellers and CS', async () => {
   const users = [
     { id: 'ana', full_name: 'Ana Sandoval', email: 'asandoval@dharmanutritionclinic.com' },
     { id: 'paula', full_name: 'Paula Alfonso', email: 'palfonso@dharmanutritionclinic.com' },
@@ -74,8 +74,8 @@ test('Ana and Paula see their own and Nutri calendars, excluding other Sellers a
     data: users.map(user => ({ id: `event-${user.id}`, Owner: { id: user.id }, Event_Title: 'Private appointment' })),
   }
   for (const [name, crmEmail, expected] of [
-    ['ana', users[0].email, ['ana', 'paula', 'nutri']],
-    ['paula', users[1].email, ['paula', 'nutri']],
+    ['ana', users[0].email, ['ana']],
+    ['paula', users[1].email, ['paula']],
   ]) {
     for (const email of [`${name}@dharma.com`, crmEmail]) {
       const result = await getCalendar('2026-11-30', { email }, request, loadMembers)
