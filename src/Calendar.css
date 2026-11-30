@@ -171,7 +171,16 @@
 .calendar-hours span { padding-top: 3px; }
 .calendar-event:focus-visible { outline: 3px solid #164c37; outline-offset: 2px; z-index: 2; }
 .meeting-cancel { border-top: 1px solid #cbd9d0; margin-top: 24px; padding-top: 18px; font-size: 14px; line-height: 1.6; }
-.cancel-meeting-button { padding: 10px 16px; border: 1px solid #9c3d30; border-radius: 8px; color: #8b3025; background: #fff5f2; cursor: pointer; font: inherit; }
+.event-dialog .cancel-meeting-button { padding: 10px 16px; border: 1px solid #a63232; border-radius: 8px; color: #fff; background: #b83b3b; cursor: pointer; font: inherit; }
+.event-dialog .cancel-meeting-button:hover:not(:disabled) { background: #9e2d2d; }
+.event-dialog button:disabled { opacity: .6; cursor: wait; }
+.event-dialog button:focus-visible, .event-dialog a:focus-visible { outline: 3px solid #39795b; outline-offset: 3px; }
+.appointment-confirmation { padding-block: 8px; }
+.confirmation-eyebrow { color: #6d817b; font-size: 11px; font-weight: 650; letter-spacing: .14em; }
+.appointment-confirmation h2 { margin-top: 14px; }
+.confirmation-event-title { color: #254a43; font-weight: 600; overflow-wrap: anywhere; }
+.appointment-confirmation p { line-height: 1.65; }
+.appointment-confirmation-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 28px; }
 .event-related-id { display: block; }
 .event-bigin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
 .event-bigin-actions a { color: #003d2b; }

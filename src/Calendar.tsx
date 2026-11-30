@@ -33,9 +33,16 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
     : null
   const dialog = useRef<HTMLDialogElement>(null)
   const [cancelling, setCancelling] = useState(false)
+  const [confirmCancel, setConfirmCancel] = useState(false)
+  const keepButton = useRef<HTMLButtonElement>(null)
+  const cancelButton = useRef<HTMLButtonElement>(null)
   const [cancelError, setCancelError] = useState('')
+  useEffect(() => {
+    if (confirmCancel) keepButton.current?.focus()
+    else cancelButton.current?.focus()
+  }, [confirmCancel])
   async function cancelAppointment() {
-    if (cancelling || !window.confirm(`Cancel "${event.title}"? This deletes the appointment from Bigin. The contact and deal will be kept.`)) return
+    if (cancelling) return
     setCancelling(true)
     setCancelError('')
     try {
@@ -59,8 +66,23 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
     return () => element?.close()
   }, [])
   const format = new Intl.DateTimeFormat('en-US', { timeZone: zone, dateStyle: 'medium', timeStyle: 'short' })
-  return <dialog ref={dialog} className="event-dialog" onCancel={onClose} onClick={click => { if (click.target === click.currentTarget) onClose() }}>
-    <article>
+  function dismiss() {
+    if (cancelling) return
+    if (confirmCancel) { setConfirmCancel(false); setCancelError('') }
+    else onClose()
+  }
+  return <dialog ref={dialog} className="event-dialog" aria-labelledby={confirmCancel ? 'cancel-appointment-title' : undefined} aria-describedby={confirmCancel ? 'cancel-appointment-description' : undefined} onCancel={event => { event.preventDefault(); dismiss() }} onClick={click => { if (click.target === click.currentTarget) dismiss() }}>
+    {confirmCancel ? <article className="appointment-confirmation" aria-busy={cancelling}>
+      <span className="confirmation-eyebrow">APPOINTMENT CANCELLATION</span>
+      <h2 id="cancel-appointment-title">Cancel this appointment?</h2>
+      <p className="confirmation-event-title">{event.title}</p>
+      <p id="cancel-appointment-description">This will delete the appointment from Bigin. The contact and deal will be kept.</p>
+      {cancelError && <p className="block-edit-error" role="alert">{cancelError}</p>}
+      <div className="appointment-confirmation-actions">
+        <button ref={keepButton} className="block-edit-button" type="button" disabled={cancelling} onClick={dismiss}>Keep appointment</button>
+        <button className="cancel-meeting-button" type="button" disabled={cancelling} onClick={() => void cancelAppointment()}>{cancelling ? 'Cancelling…' : 'Yes, cancel appointment'}</button>
+      </div>
+    </article> : <article>
       <button className="event-close" type="button" onClick={onClose} autoFocus>Close</button>
       <h2>{event.title}</h2>
       <dl>
@@ -74,12 +96,11 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
 
       {!event.editableBlock && <section className="meeting-cancel">
         <p>Cancel this appointment or open it in Bigin to reschedule. Cancelling deletes the appointment from Bigin and keeps the contact and deal.</p>
-        <button className="cancel-meeting-button" type="button" disabled={cancelling} onClick={() => void cancelAppointment()}>{cancelling ? 'Cancelling…' : 'Cancel appointment'}</button>
-        {cancelError && <p className="block-edit-error" role="alert">{cancelError}</p>}
-        <div className="event-bigin-actions"><a className="block-edit-button" href={eventUrl} target="_blank" rel="noopener noreferrer">Open event in Bigin <span aria-hidden="true">&#8599;</span></a>{dealUrl && <a href={dealUrl} target="_blank" rel="noopener noreferrer">Open deal activities <span aria-hidden="true">&#8599;</span></a>}</div>
+        <div className="event-bigin-actions"><a className="block-edit-button" href={eventUrl} target="_blank" rel="noopener noreferrer">Reschedule in Bigin <span aria-hidden="true">&#8599;</span></a><button ref={cancelButton} className="cancel-meeting-button" type="button" onClick={() => setConfirmCancel(true)}>Cancel appointment</button></div>
+        {dealUrl && <a href={dealUrl} target="_blank" rel="noopener noreferrer">Open deal activities <span aria-hidden="true">&#8599;</span></a>}
       </section>}
       {event.editableBlock && owner && <CalendarBlockEditor block={event} teams={owner.teams} onChanged={onChanged} />}
-    </article>
+    </article>}
   </dialog>
 }
 export default function Calendar() {
