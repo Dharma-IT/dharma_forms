@@ -261,7 +261,7 @@ to noon and from 7 PM to midnight, Eastern Time. Paula's daily Lunch is
 1:30–2 PM. Both nutritionists are included in the extension job.
 
 Calendar visibility is enforced by `/api/calendar` using the authenticated email.
-William, Laura, Kathering, Gabriela, and Alice can view all configured agent and
+The `admin@dharma.com` account, William, Laura, Kathering, Gabriela, and Alice can view all configured agent and
 nutritionist calendars. Other users, including Brayam, Yaneth, and Carlos, receive
 only calendars belonging to their matching Bigin identity; unmatched accounts receive
 no calendar data. Forms accounts such as `brayam@dharma.com` map to the corresponding

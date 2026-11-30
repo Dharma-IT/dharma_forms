@@ -3,6 +3,7 @@ import { getMembers, getBiginUsers } from './teams.mjs'
 import { easternInstant, isManagedCalendarBlock } from './calendar-blocks.mjs'
 
 const fullCalendarViewers = new Set([
+  'admin@dharma.com',
   'wcarcamo@dharmanutritionclinic.com',
   'lsanchez@dharmanutritionclinic.com',
   'ksilva@dharmanutritionclinic.com',

@@ -17,6 +17,13 @@ test('LM, CC and Alice can view every agent and nutritionist calendar', async ()
   }
 })
 
+test('forms admin can view all calendars without a personal Bigin calendar', async () => {
+  const result = await getCalendar('2026-11-30', { email: 'admin@dharma.com' }, calendarRequest, calendarMembers)
+  assert.equal(result.people.length, calendarUsers.length)
+  assert.equal(result.events.length, calendarUsers.length)
+  assert.equal(result.ownPersonId, null)
+})
+
 test('Brayam, Yaneth, Carlos and other staff receive only their own calendar and event details', async () => {
   for (const user of calendarUsers.slice(5)) {
     const result = await getCalendar('2026-11-30', { email: user.email, user_metadata: { role: 'admin' } }, calendarRequest, calendarMembers)

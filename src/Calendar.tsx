@@ -73,7 +73,10 @@ export default function Calendar() {
     authenticatedFetch(`/api/calendar?date=${date}`, { signal: controller.signal }).then(async response => {
       const result = await response.json()
       if (!response.ok) throw new Error(response.status === 404 ? 'Calendar service is unavailable. Deploy the latest backend update on Render, then refresh.' : result.error || 'Could not load calendar.')
-      if (!controller.signal.aborted) setData(result)
+      if (!controller.signal.aborted) {
+        setData(result)
+        setCalendar(current => current === 'mine' && !result.ownPersonId && result.people.length > 0 ? 'all' : current)
+      }
     }).catch(reason => { if (!controller.signal.aborted) setError(reason.message) }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [date, revision])
