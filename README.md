@@ -263,8 +263,12 @@ to noon and from 7 PM to midnight, Eastern Time. Paula's daily Lunch is
 Calendar visibility is enforced by `/api/calendar` using the authenticated email.
 William, Laura, Kathering, Gabriela, and Alice can view all configured agent and
 nutritionist calendars. Other users, including Brayam, Yaneth, and Carlos, receive
-only calendars belonging to their matching Bigin email; unmatched accounts receive
-no calendar data. Full-view access uses exact staff emails in `server/calendar.mjs`.
+only calendars belonging to their matching Bigin identity; unmatched accounts receive
+no calendar data. Forms accounts such as `brayam@dharma.com` map to the corresponding
+Bigin email through `server/calendar.mjs`. Other `firstname@dharma.com` accounts
+match only a unique Bigin first name. Full-view access uses exact staff emails.
+The view defaults to **My calendar**. The calendar selector lists only permitted
+people and offers **All available calendars** when multiple calendars are accessible.
 
 On `/calendar`, click an app-managed Out of office, Lunch, or calendar block to
 open its details. **Edit or remove block** lets a manager enter the existing

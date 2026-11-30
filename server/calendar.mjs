@@ -10,14 +10,33 @@ const fullCalendarViewers = new Set([
   'alice@dharmanutritionclinic.com',
 ])
 
+// Forms sign-ins use a different domain and naming convention than Bigin.
+const formsEmails = {
+  'william@dharma.com': 'wcarcamo@dharmanutritionclinic.com',
+  'laura@dharma.com': 'lsanchez@dharmanutritionclinic.com',
+  'kathering@dharma.com': 'ksilva@dharmanutritionclinic.com',
+  'gabriela@dharma.com': 'gpayan@dharmanutritionclinic.com',
+  'alice@dharma.com': 'alice@dharmanutritionclinic.com',
+  'brayam@dharma.com': 'bzuluaga@dharmanutritionclinic.com',
+  'yaneth@dharma.com': 'yrodriguez@dharmanutritionclinic.com',
+  'carlos@dharma.com': 'cvargas@dharmanutritionclinic.com',
+}
+
 export async function getCalendar(date, actor, request = biginRequest, loadMembers = getMembers) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
     throw new Error('Select a valid calendar date.')
   }
-  const email = actor?.email?.trim().toLowerCase()
+  const signInEmail = actor?.email?.trim().toLowerCase()
+  const email = formsEmails[signInEmail] || signInEmail
   if (!email) return { people: [], events: [] }
   const [members, users] = await Promise.all([loadMembers(), getBiginUsers(request)])
-  const ownIds = new Set(users.filter(user => user.email.trim().toLowerCase() === email).map(user => user.id))
+  let ownUsers = users.filter(user => user.email.trim().toLowerCase() === email)
+  if (!ownUsers.length && signInEmail.endsWith('@dharma.com') && !formsEmails[signInEmail]) {
+    const firstName = signInEmail.split('@')[0]
+    const matches = users.filter(user => user.name.trim().split(/\s+/)[0].toLowerCase() === firstName)
+    if (matches.length === 1) ownUsers = matches
+  }
+  const ownIds = new Set(ownUsers.map(user => user.id))
   const people = members.filter(member => ['sellers', 'customer-service', 'nutritionists'].includes(member.team) &&
     (fullCalendarViewers.has(email) || ownIds.has(member.id)))
   const unique = [...new Set(people.map(member => member.id))].map(id => {
@@ -48,7 +67,7 @@ export async function getCalendar(date, actor, request = biginRequest, loadMembe
     }
     if (!result.info?.more_records) break
   }
-  return { people: unique, events }
+  return { people: unique, events, ownPersonId: unique.find(person => ownIds.has(person.id))?.id || null }
 }
 
 export async function cancelCalendarMeeting(input, request = biginRequest, loadMembers = getMembers) {

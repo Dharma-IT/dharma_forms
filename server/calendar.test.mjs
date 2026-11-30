@@ -33,6 +33,26 @@ test('missing and unmatched identities cannot read calendars', async () => {
     }, calendarMembers), { people: [], events: [] })
   }
 })
+
+test('firstname forms logins map to Bigin owners and preserve full-view permissions', async () => {
+  const names = ['william', 'laura', 'kathering', 'gabriela', 'alice', 'brayam', 'yaneth', 'carlos']
+  for (const [index, name] of names.entries()) {
+    const result = await getCalendar('2026-11-30', { email: `${name}@dharma.com` }, calendarRequest, calendarMembers)
+    assert.equal(result.ownPersonId, String(index + 1))
+    assert.equal(result.people.length, index < 5 ? calendarUsers.length : 1)
+    assert.equal(result.events.length, index < 5 ? calendarUsers.length : 1)
+  }
+})
+
+test('other firstname forms logins match only a unique Bigin first name', async () => {
+  const result = await getCalendar('2026-11-30', { email: 'nutri@dharma.com' }, calendarRequest, calendarMembers)
+  assert.equal(result.ownPersonId, '9')
+  assert.deepEqual(result.people.map(person => person.id), ['9'])
+  const ambiguousRequest = async path => path.startsWith('users?')
+    ? { users: [...calendarUsers, { id: '99', full_name: 'nutri Other', email: 'other@example.com' }] }
+    : calendarRequest(path)
+  assert.deepEqual(await getCalendar('2026-11-30', { email: 'nutri@dharma.com' }, ambiguousRequest, calendarMembers), { people: [], events: [] })
+})
 const event = { id: '12', Owner: { id: '34' }, Modified_Time: 'v1', Event_Title: 'Consultation' }
 const input = { id: '12', ownerId: '34', version: 'v1' }
 const members = async () => [{ id: '34', team: 'sellers' }]
