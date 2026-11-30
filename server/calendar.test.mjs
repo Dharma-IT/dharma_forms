@@ -1,6 +1,38 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cancelCalendarMeeting, rescheduleCalendarMeeting } from './calendar.mjs'
+import { getCalendar, cancelCalendarMeeting, rescheduleCalendarMeeting } from './calendar.mjs'
+
+const staffEmails = ['wcarcamo', 'lsanchez', 'ksilva', 'gpayan', 'alice', 'bzuluaga', 'yrodriguez', 'cvargas', 'nutri']
+const calendarUsers = staffEmails.map((name, index) => ({ id: String(index + 1), full_name: name, email: `${name}@dharmanutritionclinic.com` }))
+const calendarMembers = async () => calendarUsers.map(user => ({ id: user.id, name: user.full_name, team: user.full_name === 'nutri' ? 'nutritionists' : 'sellers' }))
+const calendarRequest = async path => path.startsWith('users?') ? { users: calendarUsers } : {
+  data: calendarUsers.map(user => ({ id: `event-${user.id}`, Owner: { id: user.id }, Event_Title: 'Private appointment', Start_DateTime: '2026-11-30T14:00:00Z', End_DateTime: '2026-11-30T15:00:00Z' })),
+}
+
+test('LM, CC and Alice can view every agent and nutritionist calendar', async () => {
+  for (const name of staffEmails.slice(0, 5)) {
+    const result = await getCalendar('2026-11-30', { email: ` ${name.toUpperCase()}@dharmanutritionclinic.com ` }, calendarRequest, calendarMembers)
+    assert.equal(result.people.length, calendarUsers.length)
+    assert.equal(result.events.length, calendarUsers.length)
+  }
+})
+
+test('Brayam, Yaneth, Carlos and other staff receive only their own calendar and event details', async () => {
+  for (const user of calendarUsers.slice(5)) {
+    const result = await getCalendar('2026-11-30', { email: user.email, user_metadata: { role: 'admin' } }, calendarRequest, calendarMembers)
+    assert.deepEqual(result.people.map(person => person.id), [user.id])
+    assert.deepEqual(result.events.map(event => event.ownerId), [user.id])
+  }
+})
+
+test('missing and unmatched identities cannot read calendars', async () => {
+  for (const actor of [undefined, {}, { email: 'unknown@example.com' }, { email: 'alice@other-domain.com' }]) {
+    assert.deepEqual(await getCalendar('2026-11-30', actor, async path => {
+      assert.ok(path.startsWith('users?'), 'must not load appointment details')
+      return calendarRequest(path)
+    }, calendarMembers), { people: [], events: [] })
+  }
+})
 const event = { id: '12', Owner: { id: '34' }, Modified_Time: 'v1', Event_Title: 'Consultation' }
 const input = { id: '12', ownerId: '34', version: 'v1' }
 const members = async () => [{ id: '34', team: 'sellers' }]

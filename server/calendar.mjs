@@ -2,16 +2,29 @@ import { biginRequest } from './submissions.mjs'
 import { getMembers, getBiginUsers } from './teams.mjs'
 import { easternInstant, isManagedCalendarBlock } from './calendar-blocks.mjs'
 
-export async function getCalendar(date, request = biginRequest) {
+const fullCalendarViewers = new Set([
+  'wcarcamo@dharmanutritionclinic.com',
+  'lsanchez@dharmanutritionclinic.com',
+  'ksilva@dharmanutritionclinic.com',
+  'gpayan@dharmanutritionclinic.com',
+  'alice@dharmanutritionclinic.com',
+])
+
+export async function getCalendar(date, actor, request = biginRequest, loadMembers = getMembers) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
     throw new Error('Select a valid calendar date.')
   }
-  const [members, users] = await Promise.all([getMembers(), getBiginUsers(request)])
-  const people = members.filter(member => ['sellers', 'customer-service', 'nutritionists'].includes(member.team))
+  const email = actor?.email?.trim().toLowerCase()
+  if (!email) return { people: [], events: [] }
+  const [members, users] = await Promise.all([loadMembers(), getBiginUsers(request)])
+  const ownIds = new Set(users.filter(user => user.email.trim().toLowerCase() === email).map(user => user.id))
+  const people = members.filter(member => ['sellers', 'customer-service', 'nutritionists'].includes(member.team) &&
+    (fullCalendarViewers.has(email) || ownIds.has(member.id)))
   const unique = [...new Set(people.map(member => member.id))].map(id => {
     const member = people.find(person => person.id === id)
     return { id, name: member.name, email: users.find(user => user.id === id)?.email || '', teams: people.filter(person => person.id === id).map(person => person.team) }
   })
+  if (!unique.length) return { people: [], events: [] }
   const day = Date.parse(`${date}T00:00:00Z`)
   const start = new Date(day - 86400000).toISOString().replace('.000Z', '+00:00')
   const end = new Date(day + 2 * 86400000).toISOString().replace('.000Z', '+00:00')

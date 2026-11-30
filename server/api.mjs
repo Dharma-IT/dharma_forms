@@ -87,7 +87,7 @@ const server = createServer(async (req, res) => {
       return reply(200, await (req.method === 'PATCH' ? rescheduleCalendarMeeting : cancelCalendarMeeting)({ ...JSON.parse(raw), id: cancelMeeting[1] }))
     }
     if (req.method === 'GET' && url.pathname.replace(/\/$/, '') === '/api/calendar') {
-      return reply(200, await getCalendar(url.searchParams.get('date')))
+      return reply(200, await getCalendar(url.searchParams.get('date'), user))
     }
     if (req.method === 'GET' && req.url === '/api/teams') {
       const members = await getMembers()
