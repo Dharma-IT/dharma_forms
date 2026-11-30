@@ -269,6 +269,8 @@ Bigin email through `server/calendar.mjs`. Other `firstname@dharma.com` accounts
 match only a unique Bigin first name. Full-view access uses exact staff emails.
 The view defaults to **My calendar**. The calendar selector lists only permitted
 people and offers **All available calendars** when multiple calendars are accessible.
+Ana (`ana@dharma.com`) and Paula (`paula@dharma.com`) can view their own calendars
+and all Nutritionist calendars. Their default remains **My calendar**.
 
 On `/calendar`, click an app-managed Out of office, Lunch, or calendar block to
 open its details. **Edit or remove block** lets a manager enter the existing

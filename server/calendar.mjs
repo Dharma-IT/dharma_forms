@@ -11,6 +11,11 @@ const fullCalendarViewers = new Set([
   'alice@dharmanutritionclinic.com',
 ])
 
+const nutriCalendarViewers = new Set([
+  'asandoval@dharmanutritionclinic.com',
+  'palfonso@dharmanutritionclinic.com',
+])
+
 // Forms sign-ins use a different domain and naming convention than Bigin.
 const formsEmails = {
   'william@dharma.com': 'wcarcamo@dharmanutritionclinic.com',
@@ -21,6 +26,8 @@ const formsEmails = {
   'brayam@dharma.com': 'bzuluaga@dharmanutritionclinic.com',
   'yaneth@dharma.com': 'yrodriguez@dharmanutritionclinic.com',
   'carlos@dharma.com': 'cvargas@dharmanutritionclinic.com',
+  'ana@dharma.com': 'asandoval@dharmanutritionclinic.com',
+  'paula@dharma.com': 'palfonso@dharmanutritionclinic.com',
 }
 
 export async function getCalendar(date, actor, request = biginRequest, loadMembers = getMembers) {
@@ -39,7 +46,8 @@ export async function getCalendar(date, actor, request = biginRequest, loadMembe
   }
   const ownIds = new Set(ownUsers.map(user => user.id))
   const people = members.filter(member => ['sellers', 'customer-service', 'nutritionists'].includes(member.team) &&
-    (fullCalendarViewers.has(email) || ownIds.has(member.id)))
+    (fullCalendarViewers.has(email) || ownIds.has(member.id) ||
+      (nutriCalendarViewers.has(email) && member.team === 'nutritionists')))
   const unique = [...new Set(people.map(member => member.id))].map(id => {
     const member = people.find(person => person.id === id)
     return { id, name: member.name, email: users.find(user => user.id === id)?.email || '', teams: people.filter(person => person.id === id).map(person => person.team) }
