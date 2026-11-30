@@ -11,6 +11,12 @@ const fullCalendarViewers = new Set([
   'alice@dharmanutritionclinic.com',
 ])
 
+const hiddenCalendarOwners = new Set([
+  '7692472000002530213', // Arles Martinez
+  '7692472000002527203', // Helen Gutierrez
+  '7692472000002527252', // Leonardo Lozano
+])
+
 // Forms sign-ins use a different domain and naming convention than Bigin.
 const formsEmails = {
   'william@dharma.com': 'wcarcamo@dharmanutritionclinic.com',
@@ -40,7 +46,7 @@ export async function getCalendar(date, actor, request = biginRequest, loadMembe
     if (matches.length === 1) ownUsers = matches
   }
   const ownIds = new Set(ownUsers.map(user => user.id))
-  const people = members.filter(member => ['sellers', 'customer-service', 'nutritionists'].includes(member.team) &&
+  const people = members.filter(member => !hiddenCalendarOwners.has(member.id) && ['sellers', 'customer-service', 'nutritionists'].includes(member.team) &&
     (fullCalendarViewers.has(email) || ownIds.has(member.id)))
   const unique = [...new Set(people.map(member => member.id))].map(id => {
     const member = people.find(person => person.id === id)

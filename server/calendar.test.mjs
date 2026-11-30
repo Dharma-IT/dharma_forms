@@ -17,6 +17,22 @@ test('LM, CC and Alice can view every agent and nutritionist calendar', async ()
   }
 })
 
+test('calendar hides Arles, Helen and Leonardo and their events even from admin', async () => {
+  const hiddenIds = ['7692472000002530213', '7692472000002527203', '7692472000002527252']
+  const loadMembers = async () => [...await calendarMembers(), ...hiddenIds.flatMap(id => [
+    { id, name: 'Hidden member', team: 'sellers' },
+    { id, name: 'Hidden member', team: 'customer-service' },
+  ])]
+  const request = async path => path.startsWith('users?') ? calendarRequest(path) : {
+    data: [...(await calendarRequest(path)).data, ...hiddenIds.map(id => ({ id: `hidden-${id}`, Owner: { id } }))],
+  }
+  const result = await getCalendar('2026-11-30', { email: 'admin@dharma.com' }, request, loadMembers)
+  assert.equal(result.people.length, calendarUsers.length)
+  assert.equal(result.events.length, calendarUsers.length)
+  assert.ok(result.people.every(person => !hiddenIds.includes(person.id)))
+  assert.ok(result.events.every(event => !hiddenIds.includes(event.ownerId)))
+})
+
 test('forms admin can view all calendars without a personal Bigin calendar', async () => {
   const result = await getCalendar('2026-11-30', { email: 'admin@dharma.com' }, calendarRequest, calendarMembers)
   assert.equal(result.people.length, calendarUsers.length)
