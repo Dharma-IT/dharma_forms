@@ -176,3 +176,9 @@
 .event-bigin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
 .event-bigin-actions a { color: #003d2b; }
 .event-bigin-actions .block-edit-button { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+
+/* Match the preferred 80% desktop view without changing browser settings. */
+@media (min-width: 769px) {
+  .team-calendar { zoom: .8; min-height: calc(125dvh - 4rem); }
+  .team-calendar .calendar-scroll { max-height: 97.5dvh; }
+}
