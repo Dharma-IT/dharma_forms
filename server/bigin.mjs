@@ -51,7 +51,8 @@ export async function exchangeCode(code) {
   await writeFile(envFile, contents, { mode: 0o600 })
 }
 
-export async function getAccessToken() {
+export async function getAccessToken(rejectedAccessToken) {
+  if (rejectedAccessToken && cachedToken?.accessToken === rejectedAccessToken) cachedToken = undefined
   if (cachedToken && cachedToken.expiresAt > Date.now() + 60000) return cachedToken
   if (!process.env.BIGIN_REFRESH_TOKEN) throw new Error('Bigin is not connected yet. Run npm run bigin:connect to exchange a Self Client authorization code.')
   if (!refreshInFlight) {

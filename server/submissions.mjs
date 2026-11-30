@@ -1,11 +1,18 @@
 import { getAccessToken } from './bigin.mjs'
 
 export async function biginRequest(path, method = 'GET', body) {
-  const token = await getAccessToken()
-  const response = await fetch(`${token.apiDomain}/bigin/v2/${path}`, {
+  let token = await getAccessToken()
+  const send = () => fetch(`${token.apiDomain}/bigin/v2/${path}`, {
     method, headers: { Authorization: `Zoho-oauthtoken ${token.accessToken}`, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined, redirect: 'error', signal: AbortSignal.timeout(20000),
   })
+  let response = await send()
+  // An explicit authentication rejection cannot have applied the CRM operation.
+  // Refresh once, including for writes, without retrying ambiguous failures.
+  if (response.status === 401) {
+    token = await getAccessToken(token.accessToken)
+    response = await send()
+  }
   if (response.status === 204) return { data: [] }
   const result = await response.json()
   if (!response.ok) {
