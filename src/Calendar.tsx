@@ -32,6 +32,27 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
     ? `${biginHome}#/deals/${encodeURIComponent(event.relatedId)}?section=activities`
     : null
   const dialog = useRef<HTMLDialogElement>(null)
+  const [cancelling, setCancelling] = useState(false)
+  const [cancelError, setCancelError] = useState('')
+  async function cancelAppointment() {
+    if (cancelling || !window.confirm(`Cancel "${event.title}"? This deletes the appointment from Bigin. The contact and deal will be kept.`)) return
+    setCancelling(true)
+    setCancelError('')
+    try {
+      const response = await authenticatedFetch(`/api/calendar/meetings/${encodeURIComponent(event.id)}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ownerId: event.ownerId, version: event.version }),
+      })
+      const result = await response.json()
+      if (!response.ok || !result.cancelled) throw new Error(result.error || 'Could not cancel this appointment.')
+      onChanged()
+    } catch (reason) {
+      setCancelError(reason instanceof Error ? reason.message : 'Could not cancel this appointment.')
+    } finally {
+      setCancelling(false)
+    }
+  }
   useEffect(() => {
     const element = dialog.current
     element?.showModal()
@@ -52,7 +73,9 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
       </dl>
 
       {!event.editableBlock && <section className="meeting-cancel">
-        <p>Open this appointment in Bigin to reschedule, cancel, or delete it.</p>
+        <p>Cancel this appointment or open it in Bigin to reschedule. Cancelling deletes the appointment from Bigin and keeps the contact and deal.</p>
+        <button className="cancel-meeting-button" type="button" disabled={cancelling} onClick={() => void cancelAppointment()}>{cancelling ? 'Cancelling…' : 'Cancel appointment'}</button>
+        {cancelError && <p className="block-edit-error" role="alert">{cancelError}</p>}
         <div className="event-bigin-actions"><a className="block-edit-button" href={eventUrl} target="_blank" rel="noopener noreferrer">Open event in Bigin <span aria-hidden="true">&#8599;</span></a>{dealUrl && <a href={dealUrl} target="_blank" rel="noopener noreferrer">Open deal activities <span aria-hidden="true">&#8599;</span></a>}</div>
       </section>}
       {event.editableBlock && owner && <CalendarBlockEditor block={event} teams={owner.teams} onChanged={onChanged} />}
