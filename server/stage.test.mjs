@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createStageDeal, getDealCreationOptions, addStageAuditNote, changeStageDealOwner, stageRecord, stageUpdate, stageLineTotal, searchStageClients, getStageClient, getStageProducts, updateStageDeal } from './stage.mjs'
+import { createStageDeal, getDealCreationOptions, addStageAuditNote, changeStageDealOwner, getStageDeal, stageRecord, stageUpdate, stageLineTotal, searchStageClients, getStageClient, getStageProducts, updateStageDeal } from './stage.mjs'
 
 const metadata = { pipelines: [{ id: '10', name: 'New Leads', stages: ['Unused global stage'], fields: [
   { api_name: 'Sub_Pipeline', pick_list_values: [{ actual_value: 'Old sub', display_value: 'Sales', maps: [{ api_name: 'Stage', pick_list_values: [{ actual_value: 'PAID' }, { actual_value: 'Waiting for Payment' }] }] }] },
@@ -42,6 +42,20 @@ test('evaluation dates are exposed in deal details and client cards, including e
   })
   assert.equal(result.deals[0].evaluationTime, evaluation)
   assert.equal(result.deals[1].evaluationTime, null)
+})
+
+test('saved evaluation dates survive absent or different linked meetings in cards and details', async () => {
+  const evaluation = '2026-11-25T14:30:00-05:00'
+  const request = async path => {
+    if (path === 'Contacts/30') return { data: [{ id: '30' }] }
+    if (path.includes('/Events?')) throw new Error('Saved evaluation dates need no meeting lookup')
+    return { data: [{ ...raw, Evaluation_date_and_hour: evaluation }] }
+  }
+  assert.equal((await getStageClient('30', request)).deals[0].evaluationTime, evaluation)
+  assert.equal((await getStageDeal('20', request, async () => metadata)).evaluationTime, evaluation)
+  const fallback = await getStageDeal('20', async path => ({ data: path.includes('/Events?')
+    ? [{ id: '90', Related_To: { id: '20' }, Start_DateTime: evaluation }] : [raw] }), async () => metadata)
+  assert.equal(fallback.evaluationTime, evaluation)
 })
 
 test('product additions append verified catalog identities, synchronize Other Info, and carry forward only the CRM Amount', () => {
