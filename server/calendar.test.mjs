@@ -115,6 +115,45 @@ test('cancellation deletes only the verified meeting and requires CRM confirmati
   assert.deepEqual(calls, [['Events/12', undefined], ['Events/12', 'DELETE']])
   await assert.rejects(cancelCalendarMeeting(input, async (path, method) => method === 'DELETE' ? { data: [{ code: 'FAILURE' }] } : { data: [event] }, members), /did not confirm/)
 })
+test('cancellation adds a note only to the linked deal after confirmed deletion', async () => {
+  for (const module of ['Deals', 'Pipelines', 'Contacts']) {
+    const calls = []
+    const request = async (path, method, body) => {
+      calls.push([path, method])
+      if (!method) return { data: [{ ...event, Related_To: { id: '56' }, $related_module: module, Start_DateTime: '2026-12-04T16:00:00Z', End_DateTime: '2026-12-04T16:30:00Z' }] }
+      if (method === 'POST') {
+        assert.equal(path, 'Pipelines/56/Notes')
+        assert.equal(body.data[0].Note_Title, 'Appointment cancelled')
+        assert.match(body.data[0].Note_Content, /Appointment: Consultation/)
+        assert.match(body.data[0].Note_Content, /Cancelled by: staff@example.com/)
+        assert.match(body.data[0].Note_Content, /11:00:00 AM EST/)
+        assert.match(body.data[0].Note_Content, /Cancelled at:/)
+      }
+      return { data: [{ code: 'SUCCESS' }] }
+    }
+    assert.deepEqual(await cancelCalendarMeeting(input, request, members, { email: 'staff@example.com' }), { cancelled: true })
+    assert.equal(calls.length, module === 'Contacts' ? 2 : 3)
+    assert.equal(calls[1][1], 'DELETE')
+  }
+})
+
+test('note failures report successful cancellation with a warning; failed deletion never writes a note', async () => {
+  for (const failDeletion of [true, false]) {
+    const request = async (path, method) => {
+      if (!method) return { data: [{ ...event, Related_To: { id: '56' }, $se_module: 'Deals' }] }
+      if (method === 'DELETE') return { data: [{ code: failDeletion ? 'FAILURE' : 'SUCCESS' }] }
+      assert.equal(failDeletion, false)
+      throw new Error('Notes unavailable')
+    }
+    if (failDeletion) await assert.rejects(cancelCalendarMeeting(input, request, members), /did not confirm/)
+    else {
+      const result = await cancelCalendarMeeting(input, request, members)
+      assert.equal(result.cancelled, true)
+      assert.match(result.warning, /note could not be added/)
+    }
+  }
+})
+
 test('cancellation refuses stale, unrelated, recurring and managed block events before deletion', async () => {
   for (const change of [
     { Modified_Time: 'v2' }, { Owner: { id: '99' } }, { Recurring_Activity: { RRULE: 'FREQ=DAILY' } },

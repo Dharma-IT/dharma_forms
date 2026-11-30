@@ -79,7 +79,7 @@ export async function getCalendar(date, actor, request = biginRequest, loadMembe
   return { people: unique, events, ownPersonId: unique.find(person => ownIds.has(person.id))?.id || null }
 }
 
-export async function cancelCalendarMeeting(input, request = biginRequest, loadMembers = getMembers) {
+export async function cancelCalendarMeeting(input, request = biginRequest, loadMembers = getMembers, actor) {
   if (typeof input.id !== 'string' || !/^\d+$/.test(input.id)) throw new Error('Select a valid meeting.')
   const event = (await request(`Events/${input.id}`)).data?.[0]
   if (!event) throw new Error('This meeting no longer exists. Refresh the calendar.')
@@ -91,6 +91,30 @@ export async function cancelCalendarMeeting(input, request = biginRequest, loadM
   if (event.$event_cancelled) return { cancelled: true }
   const result = await request(`Events/${input.id}`, 'DELETE')
   if (result.data?.[0]?.code !== 'SUCCESS') throw new Error('Bigin did not confirm cancellation. Refresh the calendar before retrying.')
+  const module = event.$related_module || event.$se_module
+  if (event.Related_To?.id && ['Deals', 'Pipelines'].includes(module)) {
+    try {
+      const format = value => Number.isFinite(Date.parse(value))
+        ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'full', timeStyle: 'long' }).format(new Date(value))
+        : 'Not recorded'
+      const note = await request(`Pipelines/${event.Related_To.id}/Notes`, 'POST', { data: [{
+        Note_Title: 'Appointment cancelled',
+        Note_Content: [
+          `Appointment: ${event.Event_Title || 'Untitled appointment'}`,
+          `Appointment ID: ${event.id}`,
+          `Scheduled start: ${format(event.Start_DateTime)}`,
+          `Scheduled end: ${format(event.End_DateTime)}`,
+          `Host: ${event.Owner?.name || event.Owner?.id || 'Not recorded'}`,
+          `Cancelled at: ${format(new Date().toISOString())}`,
+          `Cancelled by: ${actor?.email || 'Not recorded'}`,
+          'The appointment was deleted from Bigin through the Dharma Forms calendar. The contact and deal were kept.',
+        ].join('\n'),
+      }] })
+      if (note.data?.[0]?.code !== 'SUCCESS') throw new Error('Note not confirmed')
+    } catch {
+      return { cancelled: true, warning: 'The appointment was cancelled, but its note could not be added to the linked deal. Add a cancellation note in Bigin manually. Do not repeat the cancellation.' }
+    }
+  }
   return { cancelled: true }
 }
 

@@ -84,7 +84,7 @@ const server = createServer(async (req, res) => {
       if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { error: 'JSON required' })
       let raw = ''
       for await (const chunk of req) { raw += chunk; if (raw.length > 8000) return reply(413, { error: 'Request too large' }) }
-      return reply(200, await (req.method === 'PATCH' ? rescheduleCalendarMeeting : cancelCalendarMeeting)({ ...JSON.parse(raw), id: cancelMeeting[1] }))
+      return reply(200, await (req.method === 'PATCH' ? rescheduleCalendarMeeting : cancelCalendarMeeting)({ ...JSON.parse(raw), id: cancelMeeting[1] }, undefined, undefined, user))
     }
     if (req.method === 'GET' && url.pathname.replace(/\/$/, '') === '/api/calendar') {
       return reply(200, await getCalendar(url.searchParams.get('date'), user))

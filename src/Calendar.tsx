@@ -25,7 +25,7 @@ function minute(value: string, day: string) {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date)
   return Number(parts.find(part => part.type === 'hour')?.value) * 60 + Number(parts.find(part => part.type === 'minute')?.value)
 }
-function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEvent; owner?: Person; onClose: () => void; onChanged: () => void }) {
+function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEvent; owner?: Person; onClose: () => void; onChanged: (warning?: string) => void }) {
   const biginHome = 'https://bigin.zoho.com/bigin/org945767910/Home'
   const eventUrl = `${biginHome}#/events/${encodeURIComponent(event.id)}`
   const dealUrl = event.relatedId && ['Deals', 'Pipelines'].includes(event.relatedModule || '')
@@ -53,7 +53,7 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
       })
       const result = await response.json()
       if (!response.ok || !result.cancelled) throw new Error(result.error || 'Could not cancel this appointment.')
-      onChanged()
+      onChanged(result.warning)
     } catch (reason) {
       setCancelError(reason instanceof Error ? reason.message : 'Could not cancel this appointment.')
     } finally {
@@ -76,7 +76,7 @@ function EventDetails({ event, owner, onClose, onChanged }: { event: CalendarEve
       <span className="confirmation-eyebrow">APPOINTMENT CANCELLATION</span>
       <h2 id="cancel-appointment-title">Cancel this appointment?</h2>
       <p className="confirmation-event-title">{event.title}</p>
-      <p id="cancel-appointment-description">This will delete the appointment from Bigin. The contact and deal will be kept.</p>
+      <p id="cancel-appointment-description">This will delete the appointment from Bigin. The contact and deal will be kept.{dealUrl && ' A cancellation note will be added to the linked deal.'}</p>
       {cancelError && <p className="block-edit-error" role="alert">{cancelError}</p>}
       <div className="appointment-confirmation-actions">
         <button ref={keepButton} className="block-edit-button" type="button" disabled={cancelling} onClick={dismiss}>Keep appointment</button>
@@ -112,6 +112,7 @@ export default function Calendar() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [revision, setRevision] = useState(0)
+  const [notice, setNotice] = useState('')
   const [selected, setSelected] = useState<CalendarEvent | null>(null)
   useEffect(() => {
     const controller = new AbortController()
@@ -163,7 +164,8 @@ export default function Calendar() {
         return <div className="calendar-day" style={{ height: 24 * hourHeight }} key={person.id}>{groups.flatMap(group => group.map((event, index) => <button key={event.id} className={`calendar-event ${(minute(event.end, date) - minute(event.start, date)) < 25 ? 'calendar-event-short' : ''} ${/out of office/i.test(event.title) ? 'calendar-unavailable' : ''} ${team === 'nutritionists' ? 'nutri-event' : team === 'customer-service' ? 'cs-event' : person.teams.includes('sellers') ? 'seller-event' : person.teams.includes('customer-service') ? 'cs-event' : 'nutri-event'}`} style={{ top: minute(event.start, date) * hourHeight / 60, height: Math.max(28, (minute(event.end, date) - minute(event.start, date)) * hourHeight / 60), left: `${index * 100 / group.length}%`, width: `${100 / group.length}%` }} onClick={() => setSelected(event)} title={`${event.title}\n${timeFormat.format(new Date(event.start))} - ${timeFormat.format(new Date(event.end))}`}><strong>{event.title}</strong><span>{event.allDay ? 'All day' : `${timeFormat.format(new Date(event.start))} - ${timeFormat.format(new Date(event.end))}`}</span></button>))}</div>
       })}
     </div></div>}
-    {selected && <EventDetails key={selected.id} event={selected} owner={data.people.find(person => person.id === selected.ownerId)} onClose={() => setSelected(null)} onChanged={() => selectDate(date)} />}
+    {notice && <p role="status">{notice}</p>}
+    {selected && <EventDetails key={selected.id} event={selected} owner={data.people.find(person => person.id === selected.ownerId)} onClose={() => setSelected(null)} onChanged={warning => { setNotice(warning || 'Calendar updated.'); selectDate(date) }} />}
   </main>
 }
 
