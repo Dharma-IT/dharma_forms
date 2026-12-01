@@ -16,10 +16,10 @@ const choices = field => (field?.pick_list_values || []).filter(v => v.actual_va
 
 export function stageLineTotal(price, quantity, discount = 0) {
   // All inputs are validated to two decimals before calling. Integer arithmetic
-  // keeps percentage discounts and fractional quantities rounded to cents.
+  // keeps currency discounts and fractional quantities rounded to cents.
   const scaled = value => BigInt(String(value).split('.')[0]) * 100n + BigInt((String(value).split('.')[1] || '').padEnd(2, '0'))
-  const numerator = scaled(price) * scaled(quantity) * (10000n - scaled(discount))
-  return Number((numerator + 500000n) / 1000000n) / 100
+  const subtotalCents = (scaled(price) * scaled(quantity) + 50n) / 100n
+  return Number(subtotalCents - scaled(discount)) / 100
 }
 
 export async function getStageProducts(request = biginRequest) {
@@ -102,7 +102,7 @@ export function stageUpdate(input, current, products, now = new Date()) {
     if (!Number.isFinite(Number(row.quantity)) || Number(row.quantity) <= 0 || Number(row.quantity) > 10000 || !/^\d+(?:\.\d{1,2})?$/.test(String(row.quantity))) throw new Error('Product quantities must be positive, with at most two decimals.')
     if (!/^(?:0|[1-9]\d{0,8})(?:\.\d{1,2})?$/.test(String(row.price))) throw new Error('Enter a nonnegative product price with at most two decimals.')
     const discount = row.discount ?? 0
-    if (!/^\d+(?:\.\d{1,2})?$/.test(String(discount)) || Number(discount) < 0 || Number(discount) > 100) throw new Error('Product discounts must be between 0 and 100 percent, with at most two decimals.')
+    if (!/^\d+(?:\.\d{1,2})?$/.test(String(discount)) || Number(discount) < 0 || Number(discount) > stageLineTotal(row.price, row.quantity)) throw new Error('Product discounts must be nonnegative currency amounts no greater than the line subtotal, with at most two decimals.')
     return { product, Quantity: Number(row.quantity), List_Price: Number(row.price), Discount: Number(discount) }
   })
   const payload = { id: current.id, Payment_Notes: input.paymentNotes, Installments: Number(input.installments) }

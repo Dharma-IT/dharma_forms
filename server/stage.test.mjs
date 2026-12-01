@@ -10,14 +10,16 @@ const raw = { id: '20', Pipeline: { id: '10', name: 'New Leads' }, Sub_Pipeline:
 const catalog = [{ id: '60', name: 'New product', price: 50 }]
 const input = () => ({ id: '20', contactId: '30', version: raw.Modified_Time, stage: 'PAID', paymentNotes: 'Updated payment note', paymentMethod: 'Credit/Debit Card', installments: '12.50', addProducts: [{ id: '60', quantity: '2', price: '45.00' }], Total_Amount_Payable: 999, Amount: 999 })
 
-test('percentage discounts are carried to Bigin and line totals round fractional quantities to cents', () => {
-  const payload = stageUpdate({ ...input(), addProducts: [{ id: '60', price: '45.00', quantity: '2', discount: '10' }] }, stageRecord(raw, metadata), catalog)
-  assert.equal(payload.Associated_Products[0].Discount, 10)
-  assert.equal(stageLineTotal('45.00', '2', '10'), 81)
-  assert.equal(stageLineTotal('19.99', '1.5', '12.5'), 26.24)
-  assert.equal(stageLineTotal('0.05', '1', '50'), 0.03)
-  assert.equal(stageLineTotal('45', '2', '100'), 0)
-  for (const discount of ['-1', '100.01', 'abc', '0.001', Infinity]) assert.throws(() => stageUpdate({ ...input(), addProducts: [{ id: '60', price: '45', quantity: '2', discount }] }, stageRecord(raw, metadata), catalog), /discounts must/)
+test('currency discounts are carried to Bigin and deducted once from rounded line subtotals', () => {
+  const payload = stageUpdate({ ...input(), addProducts: [{ id: '60', price: '450.00', quantity: '2', discount: '150' }] }, stageRecord(raw, metadata), catalog)
+  assert.equal(payload.Associated_Products[0].Discount, 150)
+  assert.equal(stageLineTotal('450.00', '2', '150'), 750)
+  assert.equal(stageLineTotal('45.00', '2', '10'), 80)
+  assert.equal(stageLineTotal('19.99', '1.5', '12.5'), 17.49)
+  assert.equal(stageLineTotal('0.05', '1.5', '0.03'), 0.05)
+  assert.equal(stageLineTotal('45', '2', '90'), 0)
+  assert.equal(stageLineTotal('45', '2'), 90)
+  for (const discount of ['-1', '90.01', 'abc', '0.001', Infinity]) assert.throws(() => stageUpdate({ ...input(), addProducts: [{ id: '60', price: '45', quantity: '2', discount }] }, stageRecord(raw, metadata), catalog), /discounts must/)
 })
 
 test('deal metadata follows its sub-pipeline stage map, exposes totals, and rejects truncated products', () => {
