@@ -12,6 +12,7 @@ const fullCalendarViewers = new Set([
 ])
 
 const hiddenCalendarOwners = new Set([
+  '7692472000002527291', // Carlos Vargas
   '7692472000002530213', // Arles Martinez
   '7692472000002527203', // Helen Gutierrez
   '7692472000002527252', // Leonardo Lozano

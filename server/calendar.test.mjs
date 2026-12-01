@@ -17,8 +17,8 @@ test('LM, CC and Alice can view every agent and nutritionist calendar', async ()
   }
 })
 
-test('calendar hides Arles, Helen and Leonardo and their events even from admin', async () => {
-  const hiddenIds = ['7692472000002530213', '7692472000002527203', '7692472000002527252']
+test('calendar hides Carlos, Arles, Helen and Leonardo and their events even from admin', async () => {
+  const hiddenIds = ['7692472000002527291', '7692472000002530213', '7692472000002527203', '7692472000002527252']
   const loadMembers = async () => [...await calendarMembers(), ...hiddenIds.flatMap(id => [
     { id, name: 'Hidden member', team: 'sellers' },
     { id, name: 'Hidden member', team: 'customer-service' },
