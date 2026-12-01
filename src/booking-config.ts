@@ -12,7 +12,7 @@ export const bookingConfig = {
     { id: 'new-leads', name: 'New Leads' },
     { id: 'customer-service', name: 'Customer Service' },
   ],
-  languages: ['English', 'Spanish', 'Filipino'],
+  languages: ['English', 'Spanish', 'Filipino', 'Portuguese'],
   states: [
     'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado',
     'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho',
