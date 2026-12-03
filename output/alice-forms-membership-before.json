@@ -1,0 +1,16 @@
+[
+  {
+    "team": "customer-service",
+    "id": "7692472000003063043",
+    "name": "Alice Strelow",
+    "bookingUrl": "https://us.bigin.online/org945767910/bookings/consultation-alice",
+    "blocked": false
+  },
+  {
+    "team": "agents",
+    "id": "7692472000003063043",
+    "name": "Alice Strelow",
+    "bookingUrl": "",
+    "blocked": false
+  }
+]
