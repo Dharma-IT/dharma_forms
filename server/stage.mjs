@@ -69,7 +69,7 @@ export function stageRecord(raw, metadata) {
     installments: raw.Installments ?? 0, amount: raw.Amount ?? 0, totalPayable: raw.Total_Amount_Payable ?? null,
     paidDate: raw.Paid_Date || null, createdTime: raw.Created_Time || null, evaluationTime: raw.Evaluation_date_and_hour || null,
     productText: raw.Product || '', productTextMax: field('Product')?.length || 255,
-    products: (raw.Associated_Products || []).map(p => ({ rowId: p.id, id: p.Product?.id, name: p.Product?.name || p.Product?.Product_Name || '', price: p.List_Price ?? 0, quantity: p.Quantity ?? 1, discount: p.Discount ?? 0, total: p.Total ?? 0 })),
+    products: (raw.Associated_Products || []).map(p => ({ rowId: p.id, id: p.Product?.id, name: p.Product?.name || p.Product?.Product_Name || '', price: p.List_Price ?? 0, quantity: p.Quantity ?? 1, discount: p.Discount_Amount ?? Math.round(Number(p.List_Price ?? 0) * Number(p.Quantity ?? 1) * Number(p.Discount ?? 0)) / 100, total: p.Total ?? 0 })),
   }
 }
 
@@ -118,7 +118,11 @@ export function stageUpdate(input, current, products, now = new Date()) {
     // New rows append without resending old rows or discounts. Bigin computes
     // Amount as the submitted base plus submitted product totals, so preserve
     // the current CRM Amount as the base (never trust a browser-supplied base).
-    payload.Associated_Products = additions.map(p => ({ Product: { id: p.product.id }, Quantity: p.Quantity, List_Price: p.List_Price, Discount: p.Discount }))
+    payload.Associated_Products = additions.map(p => ({ Product: { id: p.product.id }, Quantity: p.Quantity, List_Price: p.List_Price, // Bigin retains its percentage field for the built-in total calculation.
+      // Discount_Amount is the separate currency field shown in the layout.
+      Discount_Amount: p.Discount,
+      Discount: stageLineTotal(p.List_Price, p.Quantity) === 0 ? 0 : Number((p.Discount / stageLineTotal(p.List_Price, p.Quantity) * 100).toFixed(9)),
+    }))
     if (!Number.isFinite(Number(current.amount))) throw new Error('The current CRM amount is invalid. Review the deal in Bigin.')
     payload.Amount = Number(current.amount)
     let text = current.productText.trim().replace(/;\s*/g, ', ')
@@ -148,7 +152,7 @@ export async function updateStageDeal(input, request = biginRequest, loadMetadat
     if (fresh.stage !== input.stage || fresh.paymentNotes !== input.paymentNotes || fresh.paymentMethod !== input.paymentMethod || Number(fresh.installments) !== Number(input.installments) || (payload.Product && fresh.productText !== payload.Product) || input.addProducts.some(p => !fresh.products.some(row => row.id === p.id))) throw new Error('Bigin saved the record but some values differ. Reload it and review before retrying.')
     if (input.addProducts.length) {
       const expected = Math.round(Number(current.amount) * 100) + input.addProducts.reduce((sum, p) => sum + Math.round(stageLineTotal(p.price, p.quantity, p.discount ?? 0) * 100), 0)
-      if (Math.round(Number(fresh.amount) * 100) !== expected || current.products.some(p => !fresh.products.some(row => row.rowId === p.rowId && row.id === p.id && Number(row.price) === Number(p.price) && Number(row.quantity) === Number(p.quantity) && Number(row.discount) === Number(p.discount))) || input.addProducts.some(p => !fresh.products.some(row => row.id === p.id && Number(row.price) === Number(p.price) && Number(row.quantity) === Number(p.quantity) && Number(row.discount) === Number(p.discount ?? 0)))) throw new Error('Bigin saved unexpected product totals or changed an existing row. Reload the record and review it before retrying.')
+      if (Math.round(Number(fresh.amount) * 100) !== expected || current.products.some(p => !fresh.products.some(row => row.rowId === p.rowId && row.id === p.id && Number(row.price) === Number(p.price) && Number(row.quantity) === Number(p.quantity) && Number(row.discount) === Number(p.discount))) || input.addProducts.some(p => !fresh.products.some(row => row.id === p.id && Number(row.price) === Number(p.price) && Number(row.quantity) === Number(p.quantity) && Number(row.discount) === Number(p.discount ?? 0) && Math.round(Number(row.total) * 100) === Math.round(stageLineTotal(p.price, p.quantity, p.discount ?? 0) * 100)))) throw new Error('Bigin saved unexpected product totals or changed an existing row. Reload the record and review it before retrying.')
     }
     if (actor) fresh.auditWarning = await addStageAuditNote(current, fresh, actor, request)
     return fresh

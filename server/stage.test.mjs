@@ -12,7 +12,8 @@ const input = () => ({ id: '20', contactId: '30', version: raw.Modified_Time, st
 
 test('currency discounts are carried to Bigin and deducted once from rounded line subtotals', () => {
   const payload = stageUpdate({ ...input(), addProducts: [{ id: '60', price: '450.00', quantity: '2', discount: '150' }] }, stageRecord(raw, metadata), catalog)
-  assert.equal(payload.Associated_Products[0].Discount, 150)
+  assert.equal(payload.Associated_Products[0].Discount_Amount, 150)
+  assert.equal(payload.Associated_Products[0].Discount, 16.666666667)
   assert.equal(stageLineTotal('450.00', '2', '150'), 750)
   assert.equal(stageLineTotal('45.00', '2', '10'), 80)
   assert.equal(stageLineTotal('19.99', '1.5', '12.5'), 17.49)
@@ -62,7 +63,7 @@ test('saved evaluation dates survive absent or different linked meetings in card
 
 test('product additions append verified catalog identities, synchronize Other Info, and carry forward only the CRM Amount', () => {
   const payload = stageUpdate(input(), stageRecord(raw, metadata), catalog)
-  assert.deepEqual(payload.Associated_Products, [{ Product: { id: '60' }, List_Price: 45, Quantity: 2, Discount: 0 }])
+  assert.deepEqual(payload.Associated_Products, [{ Product: { id: '60' }, List_Price: 45, Quantity: 2, Discount_Amount: 0, Discount: 0 }])
   assert.equal(payload.Product, 'Existing product, Manual entry, New product')
   assert.equal(payload.Installments, 12.5)
   assert.equal(payload.Amount, 100)
@@ -389,4 +390,16 @@ test('Deals creation refuses unsupported choices and never retries uncertain wri
   await assert.rejects(createStageDeal(input, progress, request, async () => meta, async () => [{ id: '70' }]), /uncertain/)
   assert.equal(progress.attempted, true)
   await assert.rejects(createStageDeal(input, progress, request), /previous creation/)
+})
+
+
+test('currency field mapping distinguishes dollar discounts from legacy percentages', () => {
+  const line = { id: '40', Product: { id: '50' }, List_Price: 349, Quantity: 1, Discount: 50, Total: 174.5 }
+  assert.equal(stageRecord({ ...raw, Associated_Products: [line] }, metadata).products[0].discount, 174.5)
+  assert.equal(stageRecord({ ...raw, Associated_Products: [{ ...line, Discount_Amount: 50 }] }, metadata).products[0].discount, 50)
+  const payload = stageUpdate({ ...input(), addProducts: [{ id: '60', price: 349, quantity: 1, discount: 50 }] }, stageRecord(raw, metadata), catalog)
+  const added = payload.Associated_Products[0]
+  assert.equal(added.Discount_Amount, 50)
+  assert.equal(added.Discount, 14.326647564)
+  assert.equal(Math.round(349 * (1 - added.Discount / 100) * 100) / 100, 299)
 })
