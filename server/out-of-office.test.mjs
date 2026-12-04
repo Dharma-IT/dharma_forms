@@ -1,6 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planOutOfOffice, extendOutOfOffice, lunchTimes } from './out-of-office.mjs'
+import { planOutOfOffice, extendOutOfOffice, lunchTimes, officeHours } from './out-of-office.mjs'
+
+test('seller and CS weekday hours apply to generated blocks in winter and summer', () => {
+  for (const team of ['sellers', 'customer-service']) {
+    const member = { team, id: '1' }
+    for (const [day, hours] of [['2026-12-07', ['10:40', '19:00']], ['2026-12-04', ['09:40', '18:00']], ['2026-12-05', ['09:40', '15:00']], ['2027-07-02', ['09:40', '18:00']], ['2027-07-03', ['09:40', '15:00']]]) {
+      assert.deepEqual(officeHours(member, day), hours)
+      const plan = planOutOfOffice([member], [], new Date(`${day}T00:00:00-04:00`))
+      const format = value => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(value))
+      const morning = plan.find(e => format(e.Start_DateTime) === '00:00')
+      const evening = plan.find(e => format(e.Start_DateTime) === hours[1])
+      assert.equal(format(morning.End_DateTime), hours[0])
+      assert.ok(evening)
+    }
+  }
+})
 
 const members = [{ team: 'sellers', id: '1' }, { team: 'customer-service', id: '2' }, { team: 'nutritionists', id: '3' }, { team: 'agents', id: '4' }]
 test('Ana and Paula block midnight to noon and 7 PM to midnight; Paula also blocks lunch', () => {
@@ -45,7 +60,7 @@ test('extension appends new dates without recreating removed blocks inside exist
   assert.equal(planOutOfOffice(members, existing, new Date('2026-11-19T10:00:00-05:00')).length, 0)
   const plan = planOutOfOffice(members, existing, new Date('2026-11-20T10:00:00-05:00'))
   assert.equal(plan.length, 4)
-  assert.deepEqual([...new Set(plan.map(e => e.Start_DateTime))], ['2027-11-20T05:00:00+00:00', '2027-11-21T00:00:00+00:00'])
+  assert.deepEqual([...new Set(plan.map(e => e.Start_DateTime))], ['2027-11-20T05:00:00+00:00', '2027-11-20T20:00:00+00:00'])
 })
 test('extension skips past blocks and checks every Bigin batch result', async () => {
   const plan = planOutOfOffice([members[0]], [], new Date('2026-11-19T12:00:00-05:00'))

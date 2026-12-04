@@ -244,8 +244,9 @@ to reopen that time; this editor can delete only events it created. The separate
 This feature uses the existing Bigin Events read/create/delete permissions and
 requires deployment of both frontend and backend; no database migration is needed.
 
-Sellers and Customer Service also have daily **Out of office** blocks from
-midnight to 10:40 AM and from 7 PM to the next midnight, in Eastern Time.
+Sellers and Customer Service have **Out of office** blocks outside these
+working hours in Eastern Time: Monday–Thursday 10:40 AM–7 PM, Friday
+9:40 AM–6 PM, and Saturday 9:40 AM–3 PM. Sunday retains 10:40 AM–7 PM.
 Production on Render extends these blocks across the upcoming bookable year on
 startup and every 12 hours. Dates use their individual New York UTC offset to
 preserve the hours across daylight saving changes. Removed blocks inside the

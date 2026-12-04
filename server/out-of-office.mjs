@@ -19,6 +19,12 @@ export const lunchTimes = {
 const nutritionistIds = new Set(['7692472000002530168', '7692472000002530238'])
 const scheduledMember = member => ['sellers', 'customer-service'].includes(member.team) || (member.team === 'nutritionists' && nutritionistIds.has(member.id))
 
+export function officeHours(member, day) {
+  if (member.team === 'nutritionists') return ['12:00', '19:00']
+  const weekday = new Date(`${day}T12:00:00Z`).getUTCDay()
+  return weekday === 5 ? ['09:40', '18:00'] : weekday === 6 ? ['09:40', '15:00'] : ['10:40', '19:00']
+}
+
 // Extend the bookable year daily. Individual dates preserve New York wall time
 // over DST, unlike Bigin's fixed-UTC recurring event expansion.
 export function planOutOfOffice(members, existing, now = new Date()) {
@@ -29,14 +35,16 @@ export function planOutOfOffice(members, existing, now = new Date()) {
   const events = []
   const people = [...new Map(members.filter(scheduledMember).map(member => [member.id, member])).values()]
   for (const member of people) {
-    const schedules = [{ title: 'Out of office', times: [['00:00', member.team === 'nutritionists' ? '12:00' : '10:40'], ['19:00', 'next-midnight']] }]
+    const schedules = [{ title: 'Out of office' }]
     if (lunchTimes[member.id]) schedules.push({ title: 'Lunch', times: [lunchTimes[member.id]] })
     for (const schedule of schedules) {
       const own = existing.filter(b => b.ownerId === member.id && b.title === schedule.title)
       const latest = own.map(b => dayKey(b.start)).sort().at(-1)
       // Earlier missing dates are intentional exceptions; only extend coverage.
       for (let day = latest ? nextDay(latest) : today; day <= through; day = nextDay(day)) {
-        for (const [from, to] of schedule.times) {
+        const [open, close] = officeHours(member, day)
+        const times = schedule.title === 'Out of office' ? [['00:00', open], [close, 'next-midnight']] : schedule.times
+        for (const [from, to] of times) {
           const start = `${day}T${from}`
           const end = to === 'next-midnight' ? `${nextDay(day)}T00:00` : `${day}T${to}`
           const startInstant = easternInstant(start)
