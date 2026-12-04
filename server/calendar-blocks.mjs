@@ -35,7 +35,7 @@ export function blockInterval(input) {
 
 export async function listCalendarBlocks(request = biginRequest, loadMembers = getMembers) {
   const members = await loadMembers()
-  const ids = new Set(members.filter(m => m.team !== 'agents').map(m => m.id))
+  const ids = new Set(members.filter(m => m.team !== 'agents' || m.id === '7692472000003063043').map(m => m.id))
   const blocks = []
   // Search per owner so daily blocks do not hit Bigin's search-result limit.
   for (const ownerId of ids) for (let page = 1; ; page++) {

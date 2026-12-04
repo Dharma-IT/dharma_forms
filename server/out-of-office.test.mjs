@@ -1,6 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { planOutOfOffice, extendOutOfOffice, lunchTimes, officeHours } from './out-of-office.mjs'
+import { planOutOfOffice, extendOutOfOffice, lunchTimes, officeHours, lunchHours } from './out-of-office.mjs'
+
+test('Saturday lunches match Arles and Yaneth calendars and Alice replacement is scheduled', () => {
+  assert.deepEqual(lunchHours({ id: '7692472000002530213' }, '2026-12-05'), ['13:20', '14:00'])
+  assert.deepEqual(lunchHours({ id: '7692472000002527266' }, '2026-12-05'), ['12:00', '12:30'])
+  assert.deepEqual(lunchHours({ id: '7692472000002530213' }, '2026-12-04'), ['16:00', '16:40'])
+  const alice = planOutOfOffice([{ id: '7692472000003063043', team: 'agents' }], [], new Date('2026-12-04T00:00:00-05:00'))
+  assert.equal(alice.length, 366 * 3)
+  assert.ok(alice.some(e => e.Event_Title === 'Lunch' && e.Start_DateTime === '2026-12-04T19:00:00+00:00'))
+})
 
 test('seller and CS weekday hours apply to generated blocks in winter and summer', () => {
   for (const team of ['sellers', 'customer-service']) {
@@ -49,13 +58,14 @@ test('daily lunches preserve the requested Eastern schedules over DST and exclud
   people.push({ id: '7692472000002530266', team: 'agents' })
   const existing = people.map(p => ({ ownerId: p.id, title: 'Out of office', start: '2027-11-20T19:00:00-05:00' }))
   const plan = planOutOfOffice(people, existing, new Date('2026-11-20T00:00:00-05:00'))
-  assert.equal(plan.length, 8 * 366)
+  assert.equal(plan.length, 9 * 366)
   assert.ok(plan.every(e => e.Event_Title === 'Lunch' && e.Owner.id !== '7692472000002530266'))
   const aliceWinter = plan.find(e => e.Owner.id === '7692472000002530221' && e.Start_DateTime.startsWith('2026-11-20'))
   const aliceSummer = plan.find(e => e.Owner.id === '7692472000002530221' && e.Start_DateTime.startsWith('2027-07-20'))
   assert.equal(aliceWinter.Start_DateTime, '2026-11-20T19:00:00+00:00')
   assert.equal(aliceSummer.Start_DateTime, '2027-07-20T18:00:00+00:00')
   const expectedDurations = { '7692472000002530238': 30, '7692472000002530221': 40, '7692472000002530213': 40, '7692472000002530199': 40, '7692472000002527291': 30, '7692472000002527266': 30, '7692472000002527203': 30, '7692472000002527252': 30 }
+  expectedDurations['7692472000003063043'] = 40
   for (const event of plan) assert.equal((Date.parse(event.End_DateTime) - Date.parse(event.Start_DateTime)) / 60000, expectedDurations[event.Owner.id])
 })
 test('out-of-office policy covers Sellers and CS every day and keeps Eastern hours across DST', () => {

@@ -9,6 +9,7 @@ const nextDay = day => new Date(Date.parse(`${day}T12:00:00Z`) + 86400000).toISO
 export const lunchTimes = {
   '7692472000002530238': ['13:30', '14:00'], // Paula Alfonso
   '7692472000002530221': ['14:00', '14:40'], // Alice Strelow
+  '7692472000003063043': ['14:00', '14:40'], // Alice's replacement account
   '7692472000002530213': ['16:00', '16:40'], // Arles Martinez
   '7692472000002530199': ['13:00', '13:40'], // Brayam Zuluaga
   '7692472000002527291': ['14:00', '14:30'], // Carlos Vargas
@@ -17,7 +18,15 @@ export const lunchTimes = {
   '7692472000002527252': ['13:30', '14:00'], // Leonardo Lozano
 }
 const nutritionistIds = new Set(['7692472000002530168', '7692472000002530238'])
-const scheduledMember = member => ['sellers', 'customer-service'].includes(member.team) || (member.team === 'nutritionists' && nutritionistIds.has(member.id))
+const scheduledMember = member => ['sellers', 'customer-service'].includes(member.team) || (member.team === 'nutritionists' && nutritionistIds.has(member.id)) || member.id === '7692472000003063043'
+
+export function lunchHours(member, day) {
+  if (new Date(`${day}T12:00:00Z`).getUTCDay() === 6) {
+    if (member.id === '7692472000002530213') return ['13:20', '14:00']
+    if (member.id === '7692472000002527266') return ['12:00', '12:30']
+  }
+  return lunchTimes[member.id]
+}
 
 export function officeHours(member, day) {
   const weekday = new Date(`${day}T12:00:00Z`).getUTCDay()
@@ -50,7 +59,7 @@ export function planOutOfOffice(members, existing, now = new Date()) {
       // Earlier missing dates are intentional exceptions; only extend coverage.
       for (let day = latest ? nextDay(latest) : today; day <= through; day = nextDay(day)) {
         const [open, close] = officeHours(member, day)
-        const times = schedule.title === 'Out of office' ? [['00:00', open], [close, 'next-midnight']] : schedule.times
+        const times = schedule.title === 'Out of office' ? [['00:00', open], [close, 'next-midnight']] : [lunchHours(member, day)]
         for (const [from, to] of times) {
           const start = `${day}T${from}`
           const end = to === 'next-midnight' ? `${nextDay(day)}T00:00` : `${day}T${to}`

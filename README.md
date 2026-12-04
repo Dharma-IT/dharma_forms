@@ -257,7 +257,9 @@ The same extension job maintains daily Lunch blocks for Alice (2–2:40 PM),
 Arles (4–4:40 PM), Brayam (1–1:40 PM), Carlos (2–2:30 PM), Yaneth (3–3:30 PM),
 Helen (2:30–3 PM), and Leonardo (1:30–2 PM), all in Eastern Time. Lunches are
 mapped to verified Bigin user IDs and only apply while the person belongs to
-Sellers or Customer Service. Zara remains a booking agent but is excluded from
+Sellers or Customer Service, plus Alice's active replacement account, which is
+currently a Booking agent. Saturday lunch is 1:20–2 PM for Arles and noon–12:30 PM
+for Yaneth; other days retain their regular lunches. Zara remains a booking agent but is excluded from
 the Customer Service booking pool and team calendar through her team assignment.
 
 Ana Sandoval works noon–7 PM Monday–Friday and 10 AM–2 PM Saturday.
