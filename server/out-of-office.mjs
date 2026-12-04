@@ -20,8 +20,15 @@ const nutritionistIds = new Set(['7692472000002530168', '7692472000002530238'])
 const scheduledMember = member => ['sellers', 'customer-service'].includes(member.team) || (member.team === 'nutritionists' && nutritionistIds.has(member.id))
 
 export function officeHours(member, day) {
-  if (member.team === 'nutritionists') return ['12:00', '19:00']
   const weekday = new Date(`${day}T12:00:00Z`).getUTCDay()
+  if (member.team === 'nutritionists') {
+    if (member.id === '7692472000002530238') {
+      if (weekday === 2 || weekday === 4) return ['09:00', '16:00']
+      if (weekday === 6) return ['09:00', '12:00']
+    }
+    if (member.id === '7692472000002530168' && weekday === 6) return ['10:00', '14:00']
+    return ['12:00', '19:00']
+  }
   return weekday === 5 ? ['09:40', '18:00'] : weekday === 6 ? ['09:40', '15:00'] : ['10:40', '19:00']
 }
 

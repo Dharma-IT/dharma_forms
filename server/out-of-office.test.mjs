@@ -18,6 +18,19 @@ test('seller and CS weekday hours apply to generated blocks in winter and summer
 })
 
 const members = [{ team: 'sellers', id: '1' }, { team: 'customer-service', id: '2' }, { team: 'nutritionists', id: '3' }, { team: 'agents', id: '4' }]
+test('Ana and Paula weekly hours match the supplied Eastern calendar in winter and summer', () => {
+  const ana = { team: 'nutritionists', id: '7692472000002530168' }
+  const paula = { team: 'nutritionists', id: '7692472000002530238' }
+  for (const monday of ['2026-11-30', '2027-06-07']) {
+    const anaHours = [['12:00', '19:00'], ['12:00', '19:00'], ['12:00', '19:00'], ['12:00', '19:00'], ['12:00', '19:00'], ['10:00', '14:00']]
+    const paulaHours = [['12:00', '19:00'], ['09:00', '16:00'], ['12:00', '19:00'], ['09:00', '16:00'], ['12:00', '19:00'], ['09:00', '12:00']]
+    for (let i = 0; i < 6; i++) {
+      const day = new Date(Date.parse(monday + 'T12:00:00Z') + i * 86400000).toISOString().slice(0, 10)
+      assert.deepEqual(officeHours(ana, day), anaHours[i])
+      assert.deepEqual(officeHours(paula, day), paulaHours[i])
+    }
+  }
+})
 test('Ana and Paula block midnight to noon and 7 PM to midnight; Paula also blocks lunch', () => {
   const people = [{ team: 'nutritionists', id: '7692472000002530168' }, { team: 'nutritionists', id: '7692472000002530238' }, { team: 'agents', id: '4' }]
   const plan = planOutOfOffice(people, [], new Date('2026-11-20T00:00:00-05:00'))

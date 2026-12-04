@@ -260,8 +260,11 @@ mapped to verified Bigin user IDs and only apply while the person belongs to
 Sellers or Customer Service. Zara remains a booking agent but is excluded from
 the Customer Service booking pool and team calendar through her team assignment.
 
-Ana Sandoval and Paula Alfonso have daily Out of office blocks from midnight
-to noon and from 7 PM to midnight, Eastern Time. Paula's daily Lunch is
+Ana Sandoval works noon–7 PM Monday–Friday and 10 AM–2 PM Saturday.
+Paula Alfonso works noon–7 PM Monday/Wednesday/Friday, 9 AM–4 PM
+Tuesday/Thursday, and 9 AM–noon Saturday. Out of office blocks cover the
+remaining hours, in Eastern Time. Sunday retains noon–7 PM for both.
+Paula's daily Lunch is
 1:30–2 PM. Both nutritionists are included in the extension job.
 
 Calendar visibility is enforced by `/api/calendar` using the authenticated email.
