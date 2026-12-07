@@ -20,12 +20,12 @@ export async function listTasks(date, ownerId, actor, request = biginRequest, me
   const criteria = `(Evaluation_date_and_hour:between:${start},${end})`
   const deals = []
   for (let page = 1; ; page++) {
-    const result = await request(`Pipelines/search?${new URLSearchParams({ criteria, fields: 'Deal_Name,Contact_Name,Email,Owner,Pipeline,Evaluation_date_and_hour,Lead_Classification,Modified_Time', per_page: '200', page: String(page) })}`)
+    const result = await request(`Pipelines/search?${new URLSearchParams({ criteria, fields: 'Deal_Name,Contact_Name,Email,Owner,Agent_Lead_Management,Pipeline,Evaluation_date_and_hour,Lead_Classification,Modified_Time', per_page: '200', page: String(page) })}`)
     for (const d of result.data || []) {
       const pipeline = meta.pipelines.find(p => p.id === (d.Pipeline?.id || d.Layout?.id))
       const evaluation = Date.parse(d.Evaluation_date_and_hour)
       if (!pipeline || evaluation < Date.parse(start) || evaluation >= Date.parse(end) || !Number.isFinite(evaluation) || (selectedOwner && d.Owner?.id !== selectedOwner)) continue
-      deals.push({ id: d.id, name: d.Contact_Name?.name || d.Deal_Name, dealName: d.Deal_Name, email: d.Email || '', contactId: d.Contact_Name?.id, evaluationTime: d.Evaluation_date_and_hour, pipeline: pipeline.name, owner: d.Owner?.name || '', classification: clean(d.Lead_Classification), options: options(classificationField(pipeline)), version: d.Modified_Time })
+      deals.push({ id: d.id, name: d.Contact_Name?.name || d.Deal_Name, dealName: d.Deal_Name, email: d.Email || '', contactId: d.Contact_Name?.id, evaluationTime: d.Evaluation_date_and_hour, pipeline: pipeline.name, owner: d.Owner?.name || '', bookedBy: typeof d.Agent_Lead_Management === 'object' ? d.Agent_Lead_Management?.name || '' : String(d.Agent_Lead_Management || ''), classification: clean(d.Lead_Classification), options: options(classificationField(pipeline)), version: d.Modified_Time })
     }
     if (!result.info?.more_records) break
     if (page >= 10) throw new Error('Too many deals for this evaluation day. The list cannot be loaded completely.')
