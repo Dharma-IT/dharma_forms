@@ -1,10 +1,66 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { authenticatedFetch } from './auth'
 import './Tasks.css'
 
 const views = [
   { id: 'general', label: 'General View', description: 'An overview of agent tasks and follow-ups.' },
   { id: 'no-show', label: 'No Show', description: 'Follow-ups for clients who missed their appointment.' },
 ] as const
+
+type TaskDeal = { id: string; name: string; dealName: string; email: string; evaluationTime: string; pipeline: string; owner: string; classification: string; options: { value: string; label: string }[]; version: string }
+type TaskData = { deals: TaskDeal[]; agents: { id: string; name: string }[]; ownerId: string }
+const easternDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+const evaluationDate = (value: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(value))
+async function taskApi(path: string, init?: RequestInit) {
+  const response = await authenticatedFetch(`/api/tasks${path}`, init)
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.error || 'Unable to load tasks.')
+  return data
+}
+function GeneralView() {
+  const [date, setDate] = useState(easternDay)
+  const [owner, setOwner] = useState<string | null>(null)
+  const [data, setData] = useState<TaskData | null>(null)
+  const [applied, setApplied] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [saving, setSaving] = useState<string[]>([])
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    taskApi(`?${new URLSearchParams({ date: easternDay() })}`, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) { setData(value); setOwner(value.ownerId); setApplied(easternDay()) } }).catch(reason => { if (!controller.signal.aborted) setError(reason.message) }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [])
+  async function load() {
+    setLoading(true); setError(''); setNotice(''); setData(current => current ? { ...current, deals: [] } : null); setApplied('')
+    try { const value = await taskApi(`?${new URLSearchParams({ date, ...(owner === null ? {} : { owner }) })}`); setData(value); setOwner(value.ownerId); setApplied(date) }
+    catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to load tasks.') }
+    finally { setLoading(false) }
+  }
+  async function save(deal: TaskDeal, classification: string) {
+    setSaving(current => [...current, deal.id]); setError(''); setNotice('')
+    try {
+      const value = await taskApi(`/deals/${deal.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: deal.version, classification }) })
+      setData(current => current ? { ...current, deals: current.deals.map(row => row.id === deal.id ? { ...row, ...value } : row) } : null)
+      setNotice(`Lead Classification saved for ${deal.name}: ${classification || 'blank'}.`)
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to save. Fetch the list to review Bigin before retrying.') }
+    finally { setSaving(current => current.filter(id => id !== deal.id)) }
+  }
+  return <div className="tasks-general">
+    <form className="tasks-filters" onSubmit={event => { event.preventDefault(); void load() }}>
+      <label>Evaluation day (Eastern Time)<input type="date" required value={date} disabled={loading || saving.length > 0} onChange={event => setDate(event.target.value)} /></label>
+      <label>Agent<select value={owner || ''} disabled={loading || saving.length > 0} onChange={event => setOwner(event.target.value)}><option value="">All agents</option>{data?.agents.map(agent => <option key={agent.id} value={agent.id}>{agent.name}</option>)}</select></label>
+      <button type="submit" disabled={loading || saving.length > 0}>{loading ? 'Loading?' : 'Fetch deals'}</button>
+    </form>
+    {error && <p className="tasks-error" role="alert">{error}</p>}
+    {notice && <p className="tasks-notice" role="status">{notice}</p>}
+    <p className="tasks-results" role="status">{loading ? 'Loading evaluation deals?' : applied ? `${data?.deals.length || 0} deals for ${applied} ? Eastern Time ? New Leads and Customer Service` : 'Choose a day and fetch deals.'}</p>
+    {!loading && applied && !data?.deals.length && <div className="tasks-empty"><h3>No evaluations found</h3><p>No deals match this evaluation day and agent.</p></div>}
+    {!!data?.deals.length && <div className="tasks-table-wrap"><table className="tasks-table"><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Evaluation date &amp; time</th><th scope="col">Agent / Pipeline</th><th scope="col">Lead Classification</th></tr></thead><tbody>{data.deals.map(deal => <tr key={deal.id}><td><strong>{deal.name}</strong><small>{deal.dealName}</small></td><td>{deal.email ? <a href={`mailto:${deal.email}`}>{deal.email}</a> : 'No email'}</td><td><time dateTime={deal.evaluationTime}>{evaluationDate(deal.evaluationTime)}</time></td><td>{deal.owner}<small>{deal.pipeline}</small></td><td><select aria-label={`Lead Classification for ${deal.dealName} (${deal.id})`} value={deal.classification} disabled={loading || saving.includes(deal.id)} onChange={event => void save(deal, event.target.value)}><option value="">? Blank ?</option>{deal.classification && !deal.options.some(option => option.value === deal.classification) && <option value={deal.classification}>{deal.classification}</option>}{deal.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select>{saving.includes(deal.id) && <small role="status">Saving?</small>}</td></tr>)}</tbody></table></div>}
+    <p className="tasks-results">Classification changes save directly to Bigin. Select Blank to clear a value.</p>
+  </div>
+}
 
 export default function Tasks() {
   const [selected, setSelected] = useState<(typeof views)[number]['id']>('general')
@@ -14,8 +70,8 @@ export default function Tasks() {
     <div className="tasks-layout">
       <aside className="tasks-sidebar"><h2>Task views</h2><nav aria-label="Task views">{views.map(item => <button key={item.id} type="button" aria-current={selected === item.id ? 'page' : undefined} onClick={() => setSelected(item.id)}><span aria-hidden="true">{item.id === 'general' ? '01' : '02'}</span>{item.label}</button>)}</nav></aside>
       <section className="tasks-content" aria-labelledby="tasks-view-title">
-        <header><span className="tasks-scope">All agents</span><h2 id="tasks-view-title">{view.label}</h2><p>{view.description}</p></header>
-        <div className="tasks-empty"><span className="tasks-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/></svg></span><h3>{selected === 'general' ? 'Your task overview starts here' : 'No-show follow-ups'}</h3><p>{selected === 'general' ? 'General View is ready. Agent task lists have not been connected yet.' : 'This view is ready. Missed appointment records have not been connected yet.'}</p></div>
+        <header><span className="tasks-scope">New Leads + Customer Service</span><h2 id="tasks-view-title">{view.label}</h2><p>{view.description}</p></header>
+        {selected === 'general' ? <GeneralView /> : <div className="tasks-empty"><h3>No-show follow-ups</h3><p>This view is ready. Missed appointment records have not been connected yet.</p></div>}
       </section>
     </div>
   </main>
