@@ -35,6 +35,7 @@ function SavedDialog({ message, warning, onClose }: { message: string; warning?:
 }
 
 export default function Stage({ allowCreate = false }: { allowCreate?: boolean }) {
+  const [dealMode, setDealMode] = useState<'select' | 'create'>('select')
   const [creationOptions, setCreationOptions] = useState<{ id: string; name: string; stage: string }[]>([])
   const [creationUsers, setCreationUsers] = useState<{ id: string; name: string }[]>([])
   const [newTeam, setNewTeam] = useState('')
@@ -49,7 +50,7 @@ export default function Stage({ allowCreate = false }: { allowCreate?: boolean }
     try {
       const data = await api('deals', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': creationKey.current }, body: JSON.stringify({ contactId: client.id, team: newTeam, pipelineId: newPipeline, ownerId: newOwner }) })
       setDeals(current => [data.deal, ...current.filter(d => d.id !== data.deal.id)])
-      showDeal(data.deal); creationKey.current = crypto.randomUUID()
+      setDealMode('select'); showDeal(data.deal); creationKey.current = crypto.randomUUID()
       setNotice('Deal created. Add products, update the stage, or enter payment details below.')
     } catch (reason) { setCreationLocked(true); setError(reason instanceof Error ? reason.message : 'Could not create the deal. Check Bigin before creating another.') }
     finally { setBusy(false) }
@@ -131,7 +132,7 @@ export default function Stage({ allowCreate = false }: { allowCreate?: boolean }
   }
   async function selectClient(value: Client) {
     const serial = ++selection.current
-    setBusy(true); setError(''); setNotice(''); setOwnerTarget(null); setDeal(null); setDeals([]); setClient(value); creationKey.current = crypto.randomUUID(); setCreationLocked(false)
+    setBusy(true); setError(''); setNotice(''); setOwnerTarget(null); setDeal(null); setDeals([]); setClient(value); setDealMode('select'); creationKey.current = crypto.randomUUID(); setCreationLocked(false)
     try { const data = await api(`clients/${value.id}`); if (selection.current === serial) { setClient(data.client); setDeals(data.deals) } }
     catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not load client deals.') }
     finally { setBusy(false) }
@@ -201,7 +202,8 @@ export default function Stage({ allowCreate = false }: { allowCreate?: boolean }
     </aside><section className="stage-workspace">
       {client && <section ref={dealList} tabIndex={-1} aria-label="Select a deal" className="stage-card stage-deal-list-panel"><h2>{client.name}</h2><p>{client.email} {client.phone && <> · {client.phone}</>}</p>{activeAction ? <div className="stage-collapsed-selection"><div><span className="stage-eyebrow">{ownerTarget ? 'CHANGING DEAL OWNER' : 'EDITING DEAL'}</span><strong>{(ownerTarget || deal)?.name}</strong><span>{(ownerTarget || deal)?.stage}</span></div><button type="button" disabled={busy} onClick={chooseAnotherDeal}>Choose another deal <span aria-hidden="true">&#8595;</span></button></div> : <h3>Select a deal</h3>}
         {!activeAction && <>
-        {allowCreate && <form className="stage-create-deal" onSubmit={createDeal}><h3>Create a deal</h3><fieldset disabled={busy || creationLocked} className="stage-create-fields">
+        {allowCreate && <div className="stage-deal-modes" role="group" aria-label="Deal actions"><button type="button" disabled={busy} aria-pressed={dealMode === 'select'} onClick={() => setDealMode('select')}>Select a deal</button><button type="button" disabled={busy} aria-pressed={dealMode === 'create'} onClick={() => setDealMode('create')}>Create a deal</button></div>}
+        {allowCreate && dealMode === 'create' && <form className="stage-create-deal" onSubmit={createDeal}><h3>Create a deal</h3><fieldset disabled={busy || creationLocked} className="stage-create-fields">
           <label>Deal type<select required value={newTeam} onChange={e => setNewTeam(e.target.value)}><option value="">Choose a deal type</option><option value="customer-service">Customer Service</option><option value="sellers">Sellers</option><option value="nutritionists">Nutri</option></select></label>
           <label>Pipeline<select required value={newPipeline} onChange={e => setNewPipeline(e.target.value)}><option value="">Choose a pipeline</option>{creationOptions.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           <label>Deal owner<select required value={newOwner} onChange={e => setNewOwner(e.target.value)}><option value="">Choose an owner</option>{creationUsers.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</select></label>
@@ -209,6 +211,7 @@ export default function Stage({ allowCreate = false }: { allowCreate?: boolean }
           <label>Initial stage<input readOnly value={creationOptions.find(p => p.id === newPipeline)?.stage || 'Waiting for Payment'} /></label>
           <button className="stage-primary" disabled={!newTeam || !newPipeline || !newOwner}>Create deal</button>
         </fieldset>{!creationOptions.length && <p>No pipelines with a Waiting for Payment stage are available.</p>}{creationLocked && <p role="alert">Creation paused. Check Bigin for the deal, then search for the contact again before creating another.</p>}</form>}
+        {dealMode === 'select' && <>
         {!busy && !deals.length && <p>No New Leads or Customer Service deals are linked to this client.{!allowCreate && <> Create one in the <a href="/deals">Deals tab</a>.</>}</p>}
         <div className="stage-deals">{deals.map(d => <article className={`stage-deal-option${d.paid ? ' is-paid' : ''}${deal?.id === d.id ? ' is-selected' : ''}`} key={d.id}>
           <button disabled={busy || d.paid} className={`stage-deal-select${d.paid ? ' stage-paid-deal' : ''}`} aria-pressed={deal?.id === d.id} onClick={() => selectDeal(d.id)}>
@@ -221,6 +224,7 @@ export default function Stage({ allowCreate = false }: { allowCreate?: boolean }
             {d.paid && <span className="stage-paid-caption">Paid{d.paidDate ? ` on ${d.paidDate}` : ''} &middot; Locked</span>}
           </button><button className="stage-change-owner" type="button" disabled={busy || d.paid} onClick={() => openOwnerChange(d.id)}>Change Deal Owner <span aria-hidden="true">&#8599;</span></button>
         </article>)}</div></>}
+        </>}
       </section>}
       {ownerTarget && <form ref={actionPanel} tabIndex={-1} aria-label="Change Deal Owner" className="stage-card stage-action-panel stage-owner-panel" onSubmit={saveOwner}>
         <div className="stage-owner-panel-heading"><span className="stage-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span><div><span className="stage-eyebrow">TEAM HANDOFF</span><h2>Change Deal Owner</h2></div><span className="stage-owner-panel-tag">{ownerTarget.pipeline}</span></div>

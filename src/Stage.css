@@ -199,3 +199,8 @@
 
 .stage-create-fields { display: grid; gap: 16px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .stage-create-deal { padding: 20px 0; border-bottom: 1px solid #ddd; margin-bottom: 24px; }
+
+.stage-deal-modes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.stage-deal-modes button { padding: .7rem 1rem; border: 1px solid #c8dcc0; border-radius: 999px; background: #fff; color: #184c39; cursor: pointer; }
+.stage-deal-modes button[aria-pressed="true"] { background: #184c39; color: #fff; }
+.stage-deal-modes button:disabled { opacity: .6; cursor: wait; }
