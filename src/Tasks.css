@@ -62,3 +62,14 @@
 @media (max-width: 900px) { .tasks-heading { padding: 32px; grid-template-columns: 1.3fr 1fr; }.tasks-checklist { width: 185px; }.tasks-badge-check { right: 0; }.tasks-badge-calendar { left: 0; }.tasks-layout { grid-template-columns: 185px minmax(0,1fr); gap: 18px; } }
 @media (max-width: 650px) { .tasks-heading { padding: 28px 24px; grid-template-columns: minmax(0,1fr); gap: 24px; }.tasks-heading h1 { font-size: 36px; }.tasks-hero-art { min-height: 245px; margin: 0 10px 20px; }.tasks-checklist { width: 210px; }.tasks-badge-check { right: 6%; }.tasks-badge-calendar { left: 4%; }.tasks-layout { grid-template-columns: minmax(0,1fr); }.tasks-sidebar { position: static; } }
 @media (prefers-reduced-motion: reduce) { .tasks-hero-art *, .tasks-hero-art svg path { animation: none; }.tasks-check svg path { stroke-dashoffset: 0; }.tasks-sidebar button { transition: none; } }
+
+.tasks-construction-page { min-height: 75vh; background: radial-gradient(ellipse at top, #eef3e8, transparent 70%); }
+.tasks-construction-dialog { width: min(450px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 38px; border: 1px solid #dce5d6; border-radius: 24px; background: radial-gradient(ellipse at top, #f0f4e7, transparent 65%), #fffefa; color: #184c39; text-align: center; box-shadow: 0 30px 90px #12372c33; }
+.tasks-construction-dialog::backdrop { background: #113d3173; backdrop-filter: blur(7px); }
+.tasks-construction-symbol { width: 72px; height: 72px; display: grid; place-items: center; margin: 0 auto 24px; border: 1px solid #e2d5a6; border-radius: 22px; background: #f4e9c6; color: #94752e; }.tasks-construction-symbol svg { width: 46px; height: 46px; }
+.tasks-construction-eyebrow { font-size: 9px; letter-spacing: .16em; color: #8c7842; font-weight: 700; }
+.tasks-construction-dialog h1 { font-family: Georgia, serif; font-size: 32px; font-weight: 400; letter-spacing: -.03em; margin: 14px 0; }
+.tasks-construction-dialog > p { font-size: 13px; line-height: 1.8; color: #687d70; }
+.tasks-construction-dialog form { display: grid; gap: 12px; margin: 26px 0 22px; }.tasks-construction-dialog label { font-size: 12px; text-align: left; }.tasks-construction-dialog input { box-sizing: border-box; width: 100%; border: 1px solid #cbd9c6; background: #fff; color: #184c39; border-radius: 12px; padding: 14px; text-align: center; font-size: 22px; letter-spacing: .5em; }.tasks-construction-dialog input:focus-visible { outline: 2px solid #a48647; outline-offset: 3px; }
+.tasks-construction-dialog button { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border: 0; border-radius: 12px; background: #184c39; color: #fff; font: inherit; cursor: pointer; }.tasks-construction-dialog > a { color: #687d70; font-size: 12px; }.tasks-construction-dialog .tasks-error { margin: 0; text-align: left; font-size: 12px; }
+@media (max-width: 480px) { .tasks-construction-dialog { padding: 28px 24px; } }

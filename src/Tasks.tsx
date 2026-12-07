@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { tasksConstructionGate } from './tasks-access'
 import { authenticatedFetch } from './auth'
 import './Tasks.css'
 
@@ -63,6 +64,34 @@ function GeneralView() {
 }
 
 export default function Tasks() {
+  const [unlocked, setUnlocked] = useState(false)
+  return tasksConstructionGate.enabled && !unlocked
+    ? <TasksConstructionGate onUnlock={() => setUnlocked(true)} />
+    : <TasksWorkspace />
+}
+
+function TasksConstructionGate({ onUnlock }: { onUnlock: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const [pin, setPin] = useState('')
+  const [error, setError] = useState('')
+  useEffect(() => {
+    const element = dialog.current
+    element?.showModal()
+    return () => element?.close()
+  }, [])
+  return <main className="tasks-construction-page"><dialog ref={dialog} className="tasks-construction-dialog" aria-labelledby="tasks-construction-title" aria-describedby="tasks-construction-description" onCancel={event => event.preventDefault()}>
+    <div className="tasks-construction-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 36 22 9h4l12 27M16 24h16M12 32h24M7 39h34"/><path d="M20 16h8"/></svg></div>
+    <span className="tasks-construction-eyebrow">TASKS / EARLY ACCESS</span><h1 id="tasks-construction-title">Under construction</h1><p id="tasks-construction-description">We're putting the finishing touches on Tasks. Enter the setup PIN to take a look inside.</p>
+    <form onSubmit={event => { event.preventDefault(); if (pin === tasksConstructionGate.pin) { onUnlock() } else { setError('Incorrect PIN. Please try again.'); setPin(''); input.current?.focus() } }}>
+      <label htmlFor="tasks-setup-pin">Setup PIN</label><input ref={input} id="tasks-setup-pin" type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required autoFocus autoComplete="off" value={pin} aria-invalid={!!error} aria-describedby={error ? 'tasks-pin-error' : undefined} onChange={event => { setPin(event.target.value.replace(/\D/g, '')); setError('') }} />
+      {error && <p id="tasks-pin-error" className="tasks-error" role="alert">{error}</p>}
+      <button type="submit">Enter Tasks <span aria-hidden="true">&rarr;</span></button>
+    </form><a href="/">Back to booking page</a>
+  </dialog></main>
+}
+
+function TasksWorkspace() {
   const [selected, setSelected] = useState<(typeof views)[number]['id']>('general')
   const view = views.find(item => item.id === selected)!
   return <main className="tasks-page">
@@ -70,7 +99,7 @@ export default function Tasks() {
       <div className="tasks-hero-copy"><span className="tasks-hero-eyebrow"><i /> DHARMA WORKSPACE</span><h1>Tasks.<br /><em>Every follow-up matters.</em></h1><p>Your tasks, appointments, and next conversations. All in one place.</p><div className="tasks-hero-tags"><span>Daily task workspace</span><span>Eastern Time</span></div></div>
       <div className="tasks-hero-art" aria-hidden="true">
         <div className="tasks-orbit tasks-orbit-outer" /><div className="tasks-orbit tasks-orbit-inner" />
-        <div className="tasks-checklist"><div className="tasks-checklist-top"><span>TODAY?S MOMENTUM</span><i /><i /><i /></div><div className="tasks-checklist-title">One step closer.</div><div className="tasks-illustrated-row"><span className="tasks-check tasks-check-one"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg></span><span><b /><i /></span></div><div className="tasks-illustrated-row"><span className="tasks-check tasks-check-two"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg></span><span><b /><i /></span></div><div className="tasks-illustrated-row"><span className="tasks-check tasks-check-three"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg></span><span><b /><i /></span></div><div className="tasks-art-progress"><span /></div></div>
+        <div className="tasks-checklist"><div className="tasks-checklist-top"><span>TODAY'S MOMENTUM</span><i /><i /><i /></div><div className="tasks-checklist-title">One step closer.</div><div className="tasks-illustrated-row"><span className="tasks-check tasks-check-one"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg></span><span><b /><i /></span></div><div className="tasks-illustrated-row"><span className="tasks-check tasks-check-two"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg></span><span><b /><i /></span></div><div className="tasks-illustrated-row"><span className="tasks-check tasks-check-three"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></svg></span><span><b /><i /></span></div><div className="tasks-art-progress"><span /></div></div>
         <div className="tasks-float-badge tasks-badge-check"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></div><div className="tasks-float-badge tasks-badge-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16m-11 5 2 2 4-4"/></svg></div><span className="tasks-art-caption">A little progress, every day.</span>
       </div>
     </header>
