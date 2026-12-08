@@ -1,6 +1,18 @@
+import { fullCalendarViewers, formsEmails } from './calendar.mjs'
 import { biginRequest, getFormMetadata } from './submissions.mjs'
 import { getBiginUsers } from './teams.mjs'
 import { easternInstant } from './calendar-blocks.mjs'
+
+function taskAccess(actor, agents) {
+  const login = actor?.email?.trim().toLowerCase() || ''
+  const email = formsEmails[login] || login
+  let own = agents.filter(u => u.email?.trim().toLowerCase() === email && email)
+  if (!own.length && login.endsWith('@dharma.com') && !formsEmails[login]) {
+    const matches = agents.filter(u => u.name?.trim().split(/\s+/)[0].toLowerCase() === login.split('@')[0])
+    if (matches.length === 1) own = matches
+  }
+  return { canViewAll: fullCalendarViewers.has(email), own }
+}
 
 function classificationField(pipeline) {
   const field = pipeline?.fields.find(f => f.api_name === 'Lead_Classification' && f.data_type === 'picklist')
@@ -13,8 +25,11 @@ const clean = value => !value || value === '-None-' ? '' : value
 export async function listTasks(date, ownerId, actor, request = biginRequest, metadata = getFormMetadata, users = getBiginUsers) {
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error('Choose a valid evaluation date.')
   const [meta, agents] = await Promise.all([metadata(request), users(request)])
-  const selectedOwner = ownerId == null ? agents.find(u => u.email?.toLowerCase() === actor.email?.toLowerCase())?.id || '' : ownerId
-  if (selectedOwner && !agents.some(u => u.id === selectedOwner)) throw new Error('Choose an active Bigin agent.')
+  const access = taskAccess(actor, agents)
+  const visibleAgents = access.canViewAll ? agents : access.own
+  const selectedOwner = access.canViewAll ? ownerId || '' : access.own[0]?.id || ''
+  if (access.canViewAll && selectedOwner && !agents.some(u => u.id === selectedOwner)) throw new Error('Choose an active Bigin agent.')
+  if (!access.canViewAll && !access.own.length) return { date, ownerId: '', agents: [], deals: [], canViewAll: false }
   const next = new Date(`${date}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1)
   const start = easternInstant(`${date}T00:00`), end = easternInstant(`${next.toISOString().slice(0,10)}T00:00`)
   const criteria = `(Evaluation_date_and_hour:between:${start},${end})`
@@ -37,13 +52,15 @@ export async function listTasks(date, ownerId, actor, request = biginRequest, me
     for (const c of result.data || []) contacts.set(c.id,c)
   }
   for (const d of deals) { const c=contacts.get(d.contactId); if(c) { d.email=c.Email || d.email; d.name=c.Full_Name || [c.First_Name,c.Last_Name].filter(Boolean).join(' ') || d.name } }
-  return { date, ownerId: selectedOwner, agents, deals: deals.sort((a,b)=>Date.parse(a.evaluationTime)-Date.parse(b.evaluationTime)) }
+  return { date, ownerId: selectedOwner, agents: visibleAgents, canViewAll: access.canViewAll, deals: deals.sort((a,b)=>Date.parse(a.evaluationTime)-Date.parse(b.evaluationTime)) }
 }
 
-export async function updateTask(input, request = biginRequest, metadata = getFormMetadata) {
+export async function updateTask(input, request = biginRequest, metadata = getFormMetadata, actor, users = getBiginUsers) {
   if (typeof input.id !== 'string' || !/^\d+$/.test(input.id)) throw new Error('Choose a valid deal.')
   const [result, meta] = await Promise.all([request(`Pipelines/${input.id}`), metadata(request)])
   const current = result.data?.[0]
+  const access = taskAccess(actor, await users(request))
+  if (!access.canViewAll && !access.own.some(u => u.id === current?.Owner?.id)) throw new Error('You can only update your own deals.')
   const pipeline = meta.pipelines.find(p=>p.id === (current?.Pipeline?.id || current?.Layout?.id))
   const field = classificationField(pipeline)
   if (!current || typeof input.version !== 'string' || input.version !== current.Modified_Time) throw new Error('This deal changed. Fetch the list again before saving.')

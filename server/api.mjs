@@ -40,7 +40,7 @@ const server = createServer(async (req, res) => {
       if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { error: 'JSON required' })
       let raw = ''
       for await (const chunk of req) { raw += chunk; if (raw.length > 8000) return reply(413, { error: 'Request too large' }) }
-      return reply(200, await updateTask({ ...JSON.parse(raw), id: task[1] }))
+      return reply(200, await updateTask({ ...JSON.parse(raw), id: task[1] }, undefined, undefined, user))
     }
     if (url.pathname.startsWith('/api/stage/')) {
       if (req.method === 'GET' && url.pathname === '/api/stage/creation-options') return reply(200, { pipelines: await getDealCreationOptions() })

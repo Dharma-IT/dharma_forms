@@ -2,7 +2,7 @@ import { biginRequest } from './submissions.mjs'
 import { getMembers, getBiginUsers } from './teams.mjs'
 import { easternInstant, isManagedCalendarBlock } from './calendar-blocks.mjs'
 
-const fullCalendarViewers = new Set([
+export const fullCalendarViewers = new Set([
   'admin@dharma.com',
   'wcarcamo@dharmanutritionclinic.com',
   'lsanchez@dharmanutritionclinic.com',
@@ -19,7 +19,7 @@ const hiddenCalendarOwners = new Set([
 ])
 
 // Forms sign-ins use a different domain and naming convention than Bigin.
-const formsEmails = {
+export const formsEmails = {
   'william@dharma.com': 'wcarcamo@dharmanutritionclinic.com',
   'laura@dharma.com': 'lsanchez@dharmanutritionclinic.com',
   'kathering@dharma.com': 'ksilva@dharmanutritionclinic.com',

@@ -9,7 +9,7 @@ const views = [
 ] as const
 
 type TaskDeal = { id: string; name: string; dealName: string; email: string; evaluationTime: string; pipeline: string; owner: string; bookedBy: string; classification: string; options: { value: string; label: string }[]; version: string }
-type TaskData = { deals: TaskDeal[]; agents: { id: string; name: string }[]; ownerId: string }
+type TaskData = { canViewAll: boolean; deals: TaskDeal[]; agents: { id: string; name: string }[]; ownerId: string }
 const easternDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 const evaluationDate = (value: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(value))
 async function taskApi(path: string, init?: RequestInit) {
@@ -51,7 +51,7 @@ function GeneralView() {
   return <div className="tasks-general">
     <form className="tasks-filters" onSubmit={event => { event.preventDefault(); void load() }}>
       <label>Evaluation day (Eastern Time)<input type="date" required value={date} disabled={loading || saving.length > 0} onChange={event => setDate(event.target.value)} /></label>
-      <label>Agent<select value={owner || ''} disabled={loading || saving.length > 0} onChange={event => setOwner(event.target.value)}><option value="">All agents</option>{data?.agents.map(agent => <option key={agent.id} value={agent.id}>{agent.name}</option>)}</select></label>
+      <label>Agent<select value={owner || ''} disabled={loading || saving.length > 0} onChange={event => setOwner(event.target.value)}>{data?.canViewAll && <option value="">All agents</option>}{data?.agents.map(agent => <option key={agent.id} value={agent.id}>{agent.name}</option>)}</select></label>
       <button type="submit" disabled={loading || saving.length > 0}>{loading ? 'Loading?' : 'Fetch deals'}</button>
     </form>
     {error && <p className="tasks-error" role="alert">{error}</p>}
