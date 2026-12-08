@@ -38,7 +38,7 @@ export function officeHours(member, day) {
     if (member.id === '7692472000002530168' && weekday === 6) return ['10:00', '14:00']
     return ['12:00', '19:00']
   }
-  return weekday === 5 ? ['09:40', '18:00'] : weekday === 6 ? ['09:40', '15:00'] : ['10:40', '19:00']
+  return weekday === 5 ? ['09:00', '18:00'] : weekday === 6 ? ['09:00', '15:00'] : weekday === 0 ? ['10:40', '19:00'] : ['10:00', '19:00']
 }
 
 // Extend the bookable year daily. Individual dates preserve New York wall time

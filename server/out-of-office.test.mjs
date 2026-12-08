@@ -14,7 +14,7 @@ test('Saturday lunches match Arles and Yaneth calendars and Alice replacement is
 test('seller and CS weekday hours apply to generated blocks in winter and summer', () => {
   for (const team of ['sellers', 'customer-service']) {
     const member = { team, id: '1' }
-    for (const [day, hours] of [['2026-12-07', ['10:40', '19:00']], ['2026-12-04', ['09:40', '18:00']], ['2026-12-05', ['09:40', '15:00']], ['2027-07-02', ['09:40', '18:00']], ['2027-07-03', ['09:40', '15:00']]]) {
+    for (const [day, hours] of [['2026-12-07', ['10:00', '19:00']], ['2026-12-04', ['09:00', '18:00']], ['2026-12-05', ['09:00', '15:00']], ['2027-07-02', ['09:00', '18:00']], ['2027-07-03', ['09:00', '15:00']], ['2026-12-06', ['10:40', '19:00']]]) {
       assert.deepEqual(officeHours(member, day), hours)
       const plan = planOutOfOffice([member], [], new Date(`${day}T00:00:00-04:00`))
       const format = value => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(value))
@@ -75,8 +75,8 @@ test('out-of-office policy covers Sellers and CS every day and keeps Eastern hou
   assert.deepEqual([...new Set(plan.map(e => e.Owner.id))], ['1', '2'])
   const winter = plan.find(e => e.Owner.id === '1' && e.Start_DateTime === '2026-11-19T05:00:00+00:00')
   const summer = plan.find(e => e.Owner.id === '1' && e.Start_DateTime === '2027-03-15T04:00:00+00:00')
-  assert.equal(winter.End_DateTime, '2026-11-19T15:40:00+00:00')
-  assert.equal(summer.End_DateTime, '2027-03-15T14:40:00+00:00')
+  assert.equal(winter.End_DateTime, '2026-11-19T15:00:00+00:00')
+  assert.equal(summer.End_DateTime, '2027-03-15T14:00:00+00:00')
 })
 test('extension appends new dates without recreating removed blocks inside existing coverage', () => {
   const existing = ['1', '2'].map(ownerId => ({ ownerId, title: 'Out of office', start: '2027-11-19T19:00:00-05:00' }))
