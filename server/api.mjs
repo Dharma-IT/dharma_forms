@@ -33,7 +33,7 @@ const server = createServer(async (req, res) => {
     const user = await authenticate(req.headers.authorization)
     if (!user) return reply(401, { error: 'Sign in to continue.' })
     const url = new URL(req.url, 'http://localhost')
-    if (req.method === 'GET' && url.pathname === '/api/tasks') return reply(200, await listTasks(url.searchParams.get('date'), url.searchParams.get('owner'), user))
+    if (req.method === 'GET' && url.pathname === '/api/tasks') return reply(200, await listTasks(url.searchParams.get('date'), url.searchParams.get('owner'), user, undefined, undefined, undefined, url.searchParams.get('view') || 'general'))
     const task = url.pathname.match(/^\/api\/tasks\/deals\/(\d+)$/)
     if (req.method === 'PATCH' && task) {
       if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) return reply(403, { error: 'Origin not allowed' })

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { listTasks, updateTask } from './tasks.mjs'
+import { listTasks, updateTask, addClassificationAuditNote } from './tasks.mjs'
 const meta = async () => ({ pipelines: ['10','11'].map((id,i)=>({id,name:i?'Customer Service':'New Leads',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'-None-'},{actual_value:'Completed Purchase'},{actual_value:'Cancelled'}]}]})) })
 const users = async () => [{id:'50',name:'Agent',email:'agent@example.com'},{id:'51',name:'Other',email:'other@example.com'}]
 const raw = {id:'20',Layout:{id:'10'},Contact_Name:{id:'30',name:'Client'},Owner:{id:'50',name:'Agent'},Deal_Name:'Sellers - Client',Evaluation_date_and_hour:'2026-12-08T09:00:00-05:00',Modified_Time:'version1',Lead_Classification:null}
@@ -63,3 +63,79 @@ test('rejects stale versions, invalid options, unsupported pipelines and readbac
   const saved=await updateTask({id:'20',version:'version1',classification:''},request,meta,{email:'agent@example.com'},users)
   assert.equal(saved.classification,'');assert.equal(writes,1)
  })
+
+test('No Show follow-ups start next Eastern day, survive later edits, and enforce ownership', async () => {
+ const metadata = async () => ({ pipelines: [{id:'10',name:'New Leads',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'No Show'}]}]}] })
+ const request = async path => {
+  if(path.includes('/Notes?')) return {data:[{Note_Title:'Dharma Forms: marked No Show',Note_Content:'2026-12-09T04:30:00Z'}]}
+  if(path.startsWith('Contacts?')) return {data:[]}
+  return {data:[{...raw,Lead_Classification:'No Show',Modified_Time:'2026-12-10T20:00:00Z'},{...raw,id:'21',Owner:{id:'51'},Lead_Classification:'No Show'}]}
+ }
+ const list = (date,actor,now) => listTasks(date,'',actor,request,metadata,users,'no-show',new Date(now))
+ assert.equal((await list('2026-12-08',{email:'admin@dharma.com'},'2026-12-09T04:59:00Z')).deals.length,0)
+ assert.equal((await list('2026-12-09',{email:'admin@dharma.com'},'2026-12-09T05:00:00Z')).deals.length,2)
+ assert.equal((await list('2026-12-10',{email:'agent@example.com'},'2026-12-10T15:00:00Z')).deals.length,1)
+ assert.equal((await list('2026-12-09',{email:'admin@dharma.com'},'2026-12-09T04:59:00Z')).deals.length,0)
+ const empty = await listTasks('2026-12-10','',{email:'admin@dharma.com'},async path=>path.includes('/Notes?')?{data:[]}:await request(path),metadata,users,'no-show',new Date('2026-12-10T15:00:00Z'))
+ assert.equal(empty.deals.length,0)
+})
+
+test('marking No Show records a durable timestamp only on a new transition', async () => {
+ const metadata=async()=>({pipelines:[{id:'10',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'No Show'}]}]}]})
+ let saved=false,notes=0
+ const request=async(path,method,body)=>{
+  if(method==='PUT'){saved=true;return {data:[{code:'SUCCESS'}]}}
+  if(method==='POST'){notes++;assert.equal(body.data[0].Note_Title,'Dharma Forms: marked No Show');assert.ok(Number.isFinite(Date.parse(body.data[0].Note_Content)));return {data:[{code:'SUCCESS'}]}}
+  return {data:[{...raw,Lead_Classification:saved?'No Show':null}]}
+ }
+ await updateTask({id:'20',version:'version1',classification:'No Show'},request,metadata,{email:'admin@dharma.com'},users)
+ assert.equal(notes,1)
+ const repeated=async(path,method,body)=>path.includes('/Notes?')?{data:[{Note_Title:'Dharma Forms: marked No Show',Note_Content:'2026-12-08T12:00:00Z'}]}:request(path,method,body)
+ await updateTask({id:'20',version:'version1',classification:'No Show'},repeated,metadata,{email:'admin@dharma.com'},users)
+ assert.equal(notes,1)
+})
+
+
+test('classification audit records actual changes, signed-in identity and Eastern timestamp', async () => {
+ let calls=0
+ const request=async(path,method,body)=>{
+  calls++;assert.equal(path,'Pipelines/20/Notes');assert.equal(method,'POST')
+  const note=body.data[0]
+  assert.equal(note.Note_Title,'Updated by: william@dharma.com')
+  assert.match(note.Note_Content,/Lead Classification: No Show -> \(empty\)/)
+  assert.match(note.Note_Content,/December 9, 2026 at 10:30:00 AM EST/)
+  assert.match(note.Note_Content,/Signed-in account ID: authenticated-user/)
+  assert.match(note.Note_Content,/Deal: Sellers - Client/)
+  return {data:[{code:'SUCCESS'}]}
+ }
+ const before={...raw,Lead_Classification:'No Show'}
+ const after={...raw,Lead_Classification:null}
+ const actor={id:'authenticated-user',email:'william@dharma.com'}
+ assert.equal(await addClassificationAuditNote(before,after,actor,'New Leads',request,new Date('2026-12-09T15:30:00Z')),null)
+ assert.equal(calls,1)
+ assert.equal(await addClassificationAuditNote(after,after,actor,'New Leads',async()=>assert.fail('Unchanged value must not create a note')),null)
+ assert.match(await addClassificationAuditNote(before,after,actor,'New Leads',async()=>{throw new Error('offline')}),/was saved.*audit note/)
+ assert.match(await addClassificationAuditNote(before,after,actor,'New Leads',async()=>({data:[{code:'ERROR'}]})),/Do not repeat/)
+})
+
+test('verified classification save returns audit failure warning without retrying the deal update',async()=>{
+ let writes=0
+ const request=async(path,method)=>{
+  if(method==='PUT'){writes++;return {data:[{code:'SUCCESS'}]}}
+  if(method==='POST') throw new Error('Notes unavailable')
+  return {data:[{...raw,Lead_Classification:writes?'Cancelled':null}]}
+ }
+ const result=await updateTask({id:'20',version:'version1',classification:'Cancelled'},request,meta,{id:'staff-id',email:'admin@dharma.com'},users)
+ assert.equal(result.classification,'Cancelled');assert.match(result.auditWarning,/was saved/);assert.equal(writes,1)
+})
+
+test('classification save creates audit only after verified Bigin update',async()=>{
+ let written=false,notes=0
+ const request=async(path,method,body)=>{
+  if(method==='PUT'){written=true;return {data:[{code:'SUCCESS'}]}}
+  if(method==='POST') {notes++;assert.ok(written);assert.match(body.data[0].Note_Content,/Lead Classification: \(empty\) -> Cancelled/);return {data:[{code:'SUCCESS'}]}}
+  return {data:[{...raw,Lead_Classification:written?'Cancelled':null}]}
+ }
+ const result=await updateTask({id:'20',version:'version1',classification:'Cancelled'},request,meta,{id:'real-user',email:'admin@dharma.com'},users)
+ assert.equal(notes,1);assert.equal(result.auditWarning,null)
+})
