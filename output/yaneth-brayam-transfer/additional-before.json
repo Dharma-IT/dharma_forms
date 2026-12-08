@@ -1,0 +1,466 @@
+[
+  {
+    "s": {
+      "event": "7692472000003357069",
+      "deal": "7692472000003344715",
+      "contact": "7692472000003121771"
+    },
+    "e": {
+      "All_day": false,
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "$currency_symbol": "$",
+      "$field_states": null,
+      "$sharing_permission": "full_access",
+      "Participants": [
+        {
+          "Email": "13468985043@dummy.com",
+          "name": "Deyra",
+          "invited": true,
+          "id": "7692472000003357073",
+          "type": "contact",
+          "participant": "7692472000003121771",
+          "status": "yes"
+        }
+      ],
+      "ZohoCalendar_ID": null,
+      "id": "7692472000003357069",
+      "Remind_At": [
+        {
+          "unit": 0,
+          "period": "days"
+        }
+      ],
+      "Venue": null,
+      "Created_Time": "2026-12-07T15:51:16-05:00",
+      "$editable": true,
+      "$colour_code": null,
+      "Check_In_Time": null,
+      "Recurring_Activity": null,
+      "Created_By": {
+        "name": "Jeuz Vinci Bas",
+        "id": "7692472000000645001",
+        "email": "jvinci@dharmanutritionclinic.com"
+      },
+      "Related_To": {
+        "name": "Sellers - Deyra Osorio",
+        "id": "7692472000003344715"
+      },
+      "Description": null,
+      "$related_module": "Deals",
+      "Start_DateTime": "2026-12-08T18:00:00-05:00",
+      "Event_Title": "Consultation Yaneth for Deyra Osorio",
+      "$calendar_booking_event": true,
+      "End_DateTime": "2026-12-08T18:30:00-05:00",
+      "Modified_By": {
+        "name": "Jeuz Vinci Bas",
+        "id": "7692472000000645001",
+        "email": "jvinci@dharmanutritionclinic.com"
+      },
+      "$event_cancelled": false,
+      "$zia_visions": null,
+      "Modified_Time": "2026-12-07T15:51:23-05:00",
+      "$recurrence_id": null,
+      "$meeting_details": null,
+      "$u_id": "31a6c1a1-e0db-4f96-8afd-7f8c5e97b893",
+      "Tag": [],
+      "$send_notification": true,
+      "$approval_state": "approved"
+    },
+    "d": {
+      "Desired_treatment": [],
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "$currency_symbol": "$",
+      "$field_states": null,
+      "Product": null,
+      "Agent_Notes": null,
+      "Date_Entered_MEDICALLY_APPROVED": null,
+      "$sharing_permission": "full_access",
+      "Record_Creation_Source_ID__s": "0",
+      "Date_entered_LOST": null,
+      "Last_Activity_Time": "2026-12-07T15:51:24-05:00",
+      "Amount_Dispute_Won": null,
+      "Account_holder": null,
+      "Deal_Name": "Sellers - Deyra Osorio",
+      "Discount_name": null,
+      "Stage": "Evaluation Scheduled",
+      "$locked_for_me": false,
+      "id": "7692472000003344715",
+      "Chanel": null,
+      "Created_Time": "2026-12-07T15:49:50-05:00",
+      "Agent_Lead_Management": "William Carcamo",
+      "Channel": "Message",
+      "Create_Deal": false,
+      "$editable": true,
+      "Payment_Method": null,
+      "Date_entered_EVALUATION_SCHEDULED": null,
+      "Appointment_Status": null,
+      "Date_entered_ICE_BOX": null,
+      "Call_status_nutri_2": null,
+      "Call_status_nutri_1": null,
+      "Call_summary": null,
+      "Date_Entered_Problem": null,
+      "Description_Auto": null,
+      "Amount_Waiting_for_Payment": null,
+      "Direcci_n_del_domicilio": null,
+      "CS_Date_entered_PAID": null,
+      "Created_By": {
+        "name": "Jeuz Vinci Bas",
+        "id": "7692472000000645001",
+        "email": "jvinci@dharmanutritionclinic.com"
+      },
+      "Desired_Treatment_Single_Purchase": [],
+      "$zia_owner_assignment": "owner_recommendation_unavailable",
+      "Creation_Source": null,
+      "Date_of_contact": null,
+      "Date_entered_FUTURE_CONTACT": null,
+      "Desired_treatment_Subscription_3": null,
+      "Description": null,
+      "Desired_treatment_Subscription_2": null,
+      "Desired_treatment_Subscription_1": null,
+      "Payment_Notes": null,
+      "Phone_Number": null,
+      "$layout_id": {
+        "display_label": "New Leads",
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Sub_Pipeline": "New Leads",
+      "Closing_Date": null,
+      "Source": "Facebook",
+      "Lead_Classification": null,
+      "Modified_By": {
+        "name": "Jeuz Vinci Bas",
+        "id": "7692472000000645001",
+        "email": "jvinci@dharmanutritionclinic.com"
+      },
+      "Evaluation_date_and_hour_text": null,
+      "Cantidad_producto_1": null,
+      "Associated_Products": null,
+      "Secondary_Contacts": [],
+      "Call_Status": null,
+      "$zia_visions": null,
+      "Installments": null,
+      "Modified_Time": "2026-12-07T15:51:24-05:00",
+      "Amount_before_installment_fee": null,
+      "Desired_Treatment_Single_Purchase_1": [],
+      "Medical_approval": null,
+      "Paid_Date": null,
+      "Description_Line_Items": null,
+      "Amount": null,
+      "Total_Amount_Payable": null,
+      "Contact_Name": {
+        "name": "Deyra",
+        "id": "7692472000003121771"
+      },
+      "Pipeline": {
+        "name": "New Leads",
+        "id": "7692472000001350091"
+      },
+      "Evaluation_date_and_hour": "2026-12-08T18:00:00-05:00",
+      "Contact_Status": null,
+      "Deal_Description_Aggregate": null,
+      "Date_Entered_PAID": null,
+      "Date_entered_NEW_LEAD": null,
+      "Tag": [],
+      "Meeting_type": null,
+      "$approval_state": "approved",
+      "Biological_Sex": null,
+      "$has_more": {
+        "Secondary_Contacts": false
+      }
+    }
+  },
+  {
+    "s": {
+      "event": "7692472000003207131",
+      "deal": "7692472000002983031",
+      "contact": "7692472000001492414"
+    },
+    "e": {
+      "All_day": false,
+      "Owner": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "$currency_symbol": "$",
+      "$field_states": null,
+      "$sharing_permission": "full_access",
+      "Participants": [],
+      "ZohoCalendar_ID": null,
+      "id": "7692472000003207131",
+      "Remind_At": null,
+      "Venue": null,
+      "Created_Time": "2026-12-01T16:52:16-05:00",
+      "$editable": true,
+      "$colour_code": null,
+      "Check_In_Time": null,
+      "Recurring_Activity": null,
+      "Created_By": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "Description": "Imported from HubSpot\nHubSpot Meeting ID: 121055399965\nHubSpot Deal ID: 67924709536\nHubSpot Contact ID: 261348090124\nClient: Mirna Villaeroel\nClient email: 15164393476@dummy.com\nOriginal meeting created (UTC): 2026-11-12T16:35:33.979Z\nSource outcome: SCHEDULED\nOriginal owner: bzuluaga@dharmanutritionclinic.com\nAgent Lead Management: Carlos Vargas\n\nOriginal HubSpot meeting details:\n\nName: Mirna Villaeroel\nEmail: 15164393476@dummy.com\nPhone: +1 516-439-3476\nDesired Treatment: Weight Loss Injections\nAgent: Carlos Vargas",
+      "Start_DateTime": "2026-12-10T15:00:00-05:00",
+      "Event_Title": "Analisis con Dharma- Mirna Villaeroel",
+      "$calendar_booking_event": false,
+      "End_DateTime": "2026-12-10T15:20:00-05:00",
+      "Modified_By": {
+        "name": "Yaneth rodriguez",
+        "id": "7692472000002527266",
+        "email": "yrodriguez@dharmanutritionclinic.com"
+      },
+      "$event_cancelled": false,
+      "$zia_visions": null,
+      "Modified_Time": "2026-12-01T16:52:16-05:00",
+      "$recurrence_id": null,
+      "$se_module": null,
+      "$meeting_details": null,
+      "$u_id": "1vk72sbm36lrq52njats4jmfck@google.com",
+      "Tag": [],
+      "$send_notification": true,
+      "$approval_state": "approved"
+    },
+    "d": {
+      "Desired_treatment": [],
+      "Owner": {
+        "name": "Brayam Zuluaga",
+        "id": "7692472000002530199",
+        "email": "bzuluaga@dharmanutritionclinic.com"
+      },
+      "$currency_symbol": "$",
+      "$field_states": null,
+      "Product": "Compounded Tirzepatide 24mg; Berberine + & Weight Balance; NAD + Capsule; GLP-1 Support",
+      "Agent_Notes": null,
+      "Date_Entered_MEDICALLY_APPROVED": null,
+      "$sharing_permission": "full_access",
+      "Record_Creation_Source_ID__s": "0",
+      "Date_entered_LOST": null,
+      "Last_Activity_Time": "2026-12-08T18:06:43-05:00",
+      "Amount_Dispute_Won": null,
+      "Account_holder": null,
+      "Deal_Name": "CS - Mirna Villaeroel",
+      "Discount_name": null,
+      "Stage": "PAID",
+      "$locked_for_me": false,
+      "id": "7692472000002983031",
+      "Chanel": null,
+      "Created_Time": "2026-11-18T14:28:07-05:00",
+      "Agent_Lead_Management": "Carlos Vargas",
+      "Channel": "Call",
+      "Create_Deal": false,
+      "$editable": true,
+      "Payment_Method": "Zelle",
+      "Date_entered_EVALUATION_SCHEDULED": null,
+      "Appointment_Status": null,
+      "Date_entered_ICE_BOX": null,
+      "Call_status_nutri_2": null,
+      "Call_status_nutri_1": null,
+      "Call_summary": null,
+      "Date_Entered_Problem": null,
+      "Description_Auto": null,
+      "Amount_Waiting_for_Payment": null,
+      "Direcci_n_del_domicilio": null,
+      "CS_Date_entered_PAID": null,
+      "Created_By": {
+        "name": "Jeuz Vinci Bas",
+        "id": "7692472000000645001",
+        "email": "jvinci@dharmanutritionclinic.com"
+      },
+      "Desired_Treatment_Single_Purchase": [],
+      "$zia_owner_assignment": "owner_recommendation_unavailable",
+      "Creation_Source": null,
+      "Date_of_contact": null,
+      "Date_entered_FUTURE_CONTACT": null,
+      "Desired_treatment_Subscription_3": null,
+      "Description": null,
+      "Desired_treatment_Subscription_2": null,
+      "Desired_treatment_Subscription_1": null,
+      "Payment_Notes": "Zelle",
+      "Phone_Number": "15164393476",
+      "$layout_id": {
+        "display_label": "Customer Service",
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Sub_Pipeline": "Customer Service",
+      "Closing_Date": "2020-01-01",
+      "Source": null,
+      "Lead_Classification": null,
+      "Modified_By": {
+        "name": "Jeuz Vinci Bas",
+        "id": "7692472000000645001",
+        "email": "jvinci@dharmanutritionclinic.com"
+      },
+      "Evaluation_date_and_hour_text": null,
+      "Cantidad_producto_1": null,
+      "Associated_Products": [
+        {
+          "Modified_Time": "2026-11-18T14:56:18-05:00",
+          "Discount": 0,
+          "$field_states": null,
+          "Created_Time": "2026-11-18T14:56:18-05:00",
+          "Parent_Id": {
+            "name": "CS - Mirna Villaeroel",
+            "id": "7692472000002983031"
+          },
+          "Product": {
+            "name": "Compounded Tirzepatide 24mg",
+            "id": "7692472000002525076"
+          },
+          "Quantity": 1,
+          "$layout_id": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "Layout": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "$in_merge": false,
+          "Total": 799,
+          "List_Price": 799,
+          "id": "7692472000002992075",
+          "$zia_visions": null,
+          "Discount_Amount": 0
+        },
+        {
+          "Modified_Time": "2026-11-18T14:56:18-05:00",
+          "Discount": 0,
+          "$field_states": null,
+          "Created_Time": "2026-11-18T14:56:18-05:00",
+          "Parent_Id": {
+            "name": "CS - Mirna Villaeroel",
+            "id": "7692472000002983031"
+          },
+          "Product": {
+            "name": "Berberine + & Weight Balance",
+            "id": "7692472000002525075"
+          },
+          "Quantity": 2,
+          "$layout_id": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "Layout": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "$in_merge": false,
+          "Total": 70.52,
+          "List_Price": 35.26,
+          "id": "7692472000002992076",
+          "$zia_visions": null,
+          "Discount_Amount": 0
+        },
+        {
+          "Modified_Time": "2026-11-18T14:56:18-05:00",
+          "Discount": 0,
+          "$field_states": null,
+          "Created_Time": "2026-11-18T14:56:18-05:00",
+          "Parent_Id": {
+            "name": "CS - Mirna Villaeroel",
+            "id": "7692472000002983031"
+          },
+          "Product": {
+            "name": "NAD + Capsule",
+            "id": "7692472000002525074"
+          },
+          "Quantity": 1,
+          "$layout_id": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "Layout": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "$in_merge": false,
+          "Total": 39.9,
+          "List_Price": 39.9,
+          "id": "7692472000002992077",
+          "$zia_visions": null,
+          "Discount_Amount": 0
+        },
+        {
+          "Modified_Time": "2026-11-18T14:56:18-05:00",
+          "Discount": 0,
+          "$field_states": null,
+          "Created_Time": "2026-11-18T14:56:18-05:00",
+          "Parent_Id": {
+            "name": "CS - Mirna Villaeroel",
+            "id": "7692472000002983031"
+          },
+          "Product": {
+            "name": "GLP-1 Support",
+            "id": "7692472000002525035"
+          },
+          "Quantity": 1,
+          "$layout_id": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "Layout": {
+            "display_label": "Customer Service",
+            "name": "Customer Service",
+            "id": "7692472000001695565"
+          },
+          "$in_merge": false,
+          "Total": 45,
+          "List_Price": 45,
+          "id": "7692472000002992078",
+          "$zia_visions": null,
+          "Discount_Amount": 0
+        }
+      ],
+      "Secondary_Contacts": [],
+      "Call_Status": null,
+      "$zia_visions": null,
+      "Installments": 0,
+      "Modified_Time": "2026-12-08T18:06:32-05:00",
+      "Amount_before_installment_fee": null,
+      "Desired_Treatment_Single_Purchase_1": [],
+      "Medical_approval": null,
+      "Paid_Date": "2026-11-12",
+      "Description_Line_Items": null,
+      "Amount": 954.42,
+      "Total_Amount_Payable": 954.42,
+      "Contact_Name": {
+        "name": "Mirna Villarroell",
+        "id": "7692472000001492414"
+      },
+      "Pipeline": {
+        "name": "Customer Service",
+        "id": "7692472000001695562"
+      },
+      "Evaluation_date_and_hour": "2026-12-10T15:00:00-05:00",
+      "Contact_Status": null,
+      "Deal_Description_Aggregate": null,
+      "Date_Entered_PAID": null,
+      "Date_entered_NEW_LEAD": null,
+      "Tag": [],
+      "Meeting_type": "Customer Service",
+      "$approval_state": "approved",
+      "Biological_Sex": null,
+      "$has_more": {
+        "Secondary_Contacts": false
+      }
+    }
+  }
+]
