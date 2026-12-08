@@ -1,0 +1,1972 @@
+{
+  "source": {
+    "id": "7692472000002527266",
+    "name": "Yaneth rodriguez",
+    "email": "yrodriguez@dharmanutritionclinic.com"
+  },
+  "target": {
+    "id": "7692472000002530199",
+    "name": "Brayam Zuluaga",
+    "email": "bzuluaga@dharmanutritionclinic.com"
+  },
+  "before": [
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T17:41:51-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Dulce Rivera",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003419152",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T17:40:35-05:00",
+        "Agent_Lead_Management": "Kathering Silva",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T17:41:51-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Dulce Rivera",
+          "id": "7692472000003418297"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T15:30:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "17026280853@dummy.com",
+              "name": "Dulce Rivera",
+              "invited": true,
+              "id": "7692472000003348376",
+              "type": "contact",
+              "participant": "7692472000003418297",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003348372",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-08T17:41:31-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Dulce Rivera",
+            "id": "7692472000003419152"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-09T15:30:00-05:00",
+          "Event_Title": "Consultation Yaneth for Dulce Rivera",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-09T16:00:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-08T17:41:51-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "4067d0a9-aa22-49d6-a2cc-ba98230c0b84",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T17:07:21-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Daylin Caal",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003419135",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T17:06:22-05:00",
+        "Agent_Lead_Management": "Kathering Silva",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Organic",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T17:07:21-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Daylin Caal",
+          "id": "7692472000003420313"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T12:00:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "18506581502@dummy.com",
+              "name": "Daylin Caal",
+              "invited": true,
+              "id": "7692472000003347193",
+              "type": "contact",
+              "participant": "7692472000003420313",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003347189",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-08T17:06:50-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Daylin Caal",
+            "id": "7692472000003419135"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-09T12:00:00-05:00",
+          "Event_Title": "Consultation Yaneth for Daylin Caal",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-09T12:30:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-08T17:07:20-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "2d6f04b7-3644-45af-b9b2-af256e2666d8",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T15:52:20-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Hilda Gonzalez",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003418256",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T15:51:33-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T15:52:20-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Hilda Gonzalez",
+          "id": "7692472000001251701"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T11:30:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "12404818858@dummy.com",
+              "name": "Hilda Gonzalez",
+              "invited": true,
+              "id": "7692472000003352210",
+              "type": "contact",
+              "participant": "7692472000001251701",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003352206",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-08T15:51:58-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Hilda Gonzalez",
+            "id": "7692472000003418256"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-09T11:30:00-05:00",
+          "Event_Title": "Consultation Yaneth for Hilda Gonzalez",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-09T12:00:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-08T15:52:20-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "3c636989-30de-421c-821d-d95f0facc528",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T15:14:24-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Melissa Murillo",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003420077",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T15:13:28-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T15:14:24-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Melissa Murillo",
+          "id": "7692472000003420075"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T11:00:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "18575882050@dummy.com",
+              "name": "Melissa Murillo",
+              "invited": true,
+              "id": "7692472000003358264",
+              "type": "contact",
+              "participant": "7692472000003420075",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003358260",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-08T15:13:53-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Melissa Murillo",
+            "id": "7692472000003420077"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-09T11:00:00-05:00",
+          "Event_Title": "Consultation Yaneth for Melissa Murillo",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-09T11:30:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-08T15:14:23-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "2b44f60b-0cd7-460d-a178-f24dbe3d9988",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T14:46:29-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Luz Gutierrez",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003394449",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T14:44:53-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Call",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T14:45:47-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Luz Gutierrez",
+          "id": "7692472000003394447"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T15:30:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": []
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T13:13:17-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Brandy Lopez",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003394417",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T13:12:25-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Call",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T13:13:17-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Brandy Lopez",
+          "id": "7692472000003393321"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-11T10:00:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "16468049637@dummy.com",
+              "name": "Brandy Lopez",
+              "invited": true,
+              "id": "7692472000003356168",
+              "type": "contact",
+              "participant": "7692472000003393321",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003356164",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-08T13:13:02-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Brandy Lopez",
+            "id": "7692472000003394417"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-11T10:00:00-05:00",
+          "Event_Title": "Consultation Yaneth for Brandy Lopez",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-11T10:30:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-08T13:13:16-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "2e11758e-b9be-443d-8d9b-a4cd12a8e581",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T12:19:31-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Flori Pop",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003396385",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T12:18:01-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Call",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T12:18:46-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Flori Pop",
+          "id": "7692472000003394413"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T12:30:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": []
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T10:35:20-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Fiorela Hinojosa",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003393252",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T10:34:18-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T10:35:20-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "Fiorela Hinojosa",
+          "id": "7692472000003235101"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-08T18:30:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "12096585594@dummy.com",
+              "name": "Fiorela Hinojosa",
+              "invited": true,
+              "id": "7692472000003353129",
+              "type": "contact",
+              "participant": "7692472000003235101",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003353125",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-08T10:34:50-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Fiorela Hinojosa",
+            "id": "7692472000003393252"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-08T18:30:00-05:00",
+          "Event_Title": "Consultation Yaneth for Fiorela Hinojosa",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-08T19:00:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-08T10:35:20-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "72429112-2289-4530-95a5-3771ef6b62c7",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-08T11:01:42-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Blanca Martínez",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003393245",
+        "Chanel": null,
+        "Created_Time": "2026-12-08T10:19:01-05:00",
+        "Agent_Lead_Management": "William Carcamo",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-08T10:19:50-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "'+18505325924 Aircall new contact",
+          "id": "7692472000001439076"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T11:00:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": []
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": null,
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-04T09:19:04-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Wilmar Ortiz",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000003306119",
+        "Chanel": null,
+        "Created_Time": "2026-12-04T09:18:13-05:00",
+        "Agent_Lead_Management": "Laura Sanchez",
+        "Channel": "Message",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": null,
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": null,
+        "Source": "Facebook",
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": null,
+        "Modified_Time": "2026-12-04T09:19:04-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": null,
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": null,
+        "Contact_Name": {
+          "name": "William Ortiz Ortiz",
+          "id": "7692472000001195035"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-09T13:30:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [
+            {
+              "Email": "12152511922@dummy.com",
+              "name": "William Ortiz Ortiz",
+              "invited": true,
+              "id": "7692472000003295016",
+              "type": "contact",
+              "participant": "7692472000001195035",
+              "status": "yes"
+            }
+          ],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003295012",
+          "Remind_At": [
+            {
+              "unit": 0,
+              "period": "days"
+            }
+          ],
+          "Venue": null,
+          "Created_Time": "2026-12-04T09:18:40-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "Sellers - Wilmar Ortiz",
+            "id": "7692472000003306119"
+          },
+          "Description": null,
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-09T13:30:00-05:00",
+          "Event_Title": "Consultation Yaneth for Wilmar Ortiz",
+          "$calendar_booking_event": true,
+          "End_DateTime": "2026-12-09T14:00:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-04T09:19:04-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "53530427-092d-4d77-ba8d-d846de39176e",
+          "Tag": [],
+          "$send_notification": true,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": "Compounded Tirzepatide 24mg; Berberine + & Weight Balance; NAD + Capsule; GLP-1 Support",
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": "2026-12-01T16:52:16-05:00",
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "CS - Mirna Villaeroel",
+        "Discount_name": null,
+        "Stage": "PAID",
+        "$locked_for_me": false,
+        "id": "7692472000002983031",
+        "Chanel": null,
+        "Created_Time": "2026-11-18T14:28:07-05:00",
+        "Agent_Lead_Management": "Carlos Vargas",
+        "Channel": "Call",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": "Zelle",
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": "Zelle",
+        "Phone_Number": "15164393476",
+        "$layout_id": {
+          "display_label": "Customer Service",
+          "name": "Customer Service",
+          "id": "7692472000001695562"
+        },
+        "Sub_Pipeline": "Customer Service",
+        "Closing_Date": "2020-01-01",
+        "Source": null,
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": [
+          {
+            "Modified_Time": "2026-11-18T14:56:18-05:00",
+            "Discount": 0,
+            "$field_states": null,
+            "Created_Time": "2026-11-18T14:56:18-05:00",
+            "Parent_Id": {
+              "name": "CS - Mirna Villaeroel",
+              "id": "7692472000002983031"
+            },
+            "Product": {
+              "name": "Compounded Tirzepatide 24mg",
+              "id": "7692472000002525076"
+            },
+            "Quantity": 1,
+            "$layout_id": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "Layout": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "$in_merge": false,
+            "Total": 799,
+            "List_Price": 799,
+            "id": "7692472000002992075",
+            "$zia_visions": null,
+            "Discount_Amount": 0
+          },
+          {
+            "Modified_Time": "2026-11-18T14:56:18-05:00",
+            "Discount": 0,
+            "$field_states": null,
+            "Created_Time": "2026-11-18T14:56:18-05:00",
+            "Parent_Id": {
+              "name": "CS - Mirna Villaeroel",
+              "id": "7692472000002983031"
+            },
+            "Product": {
+              "name": "Berberine + & Weight Balance",
+              "id": "7692472000002525075"
+            },
+            "Quantity": 2,
+            "$layout_id": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "Layout": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "$in_merge": false,
+            "Total": 70.52,
+            "List_Price": 35.26,
+            "id": "7692472000002992076",
+            "$zia_visions": null,
+            "Discount_Amount": 0
+          },
+          {
+            "Modified_Time": "2026-11-18T14:56:18-05:00",
+            "Discount": 0,
+            "$field_states": null,
+            "Created_Time": "2026-11-18T14:56:18-05:00",
+            "Parent_Id": {
+              "name": "CS - Mirna Villaeroel",
+              "id": "7692472000002983031"
+            },
+            "Product": {
+              "name": "NAD + Capsule",
+              "id": "7692472000002525074"
+            },
+            "Quantity": 1,
+            "$layout_id": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "Layout": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "$in_merge": false,
+            "Total": 39.9,
+            "List_Price": 39.9,
+            "id": "7692472000002992077",
+            "$zia_visions": null,
+            "Discount_Amount": 0
+          },
+          {
+            "Modified_Time": "2026-11-18T14:56:18-05:00",
+            "Discount": 0,
+            "$field_states": null,
+            "Created_Time": "2026-11-18T14:56:18-05:00",
+            "Parent_Id": {
+              "name": "CS - Mirna Villaeroel",
+              "id": "7692472000002983031"
+            },
+            "Product": {
+              "name": "GLP-1 Support",
+              "id": "7692472000002525035"
+            },
+            "Quantity": 1,
+            "$layout_id": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "Layout": {
+              "display_label": "Customer Service",
+              "name": "Customer Service",
+              "id": "7692472000001695565"
+            },
+            "$in_merge": false,
+            "Total": 45,
+            "List_Price": 45,
+            "id": "7692472000002992078",
+            "$zia_visions": null,
+            "Discount_Amount": 0
+          }
+        ],
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": 0,
+        "Modified_Time": "2026-12-01T16:52:16-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": "2026-11-12",
+        "Description_Line_Items": null,
+        "Amount": 954.42,
+        "Total_Amount_Payable": 954.42,
+        "Contact_Name": {
+          "name": "Mirna Villarroell",
+          "id": "7692472000001492414"
+        },
+        "Pipeline": {
+          "name": "Customer Service",
+          "id": "7692472000001695562"
+        },
+        "Evaluation_date_and_hour": "2026-12-10T15:00:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": "Customer Service",
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": [
+        {
+          "All_day": false,
+          "Owner": {
+            "name": "Yaneth rodriguez",
+            "id": "7692472000002527266",
+            "email": "yrodriguez@dharmanutritionclinic.com"
+          },
+          "$currency_symbol": "$",
+          "$field_states": null,
+          "$sharing_permission": "full_access",
+          "Participants": [],
+          "ZohoCalendar_ID": null,
+          "id": "7692472000003117622",
+          "Remind_At": null,
+          "Venue": null,
+          "Created_Time": "2026-11-27T15:35:13-05:00",
+          "$editable": true,
+          "$colour_code": null,
+          "Check_In_Time": null,
+          "Recurring_Activity": null,
+          "Created_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "Related_To": {
+            "name": "CS - Mirna Villaeroel",
+            "id": "7692472000002983031"
+          },
+          "Description": "Imported from HubSpot\nHubSpot Meeting ID: 121055399965\nHubSpot Deal ID: 67924709536\nHubSpot Contact ID: 261348090124\nClient: Mirna Villaeroel\nClient email: 15164393476@dummy.com\nOriginal meeting created (UTC): 2026-11-12T16:35:33.979Z\nSource outcome: SCHEDULED\nOriginal owner: bzuluaga@dharmanutritionclinic.com\nAgent Lead Management: Carlos Vargas\n\nOriginal HubSpot meeting details:\n\nName: Mirna Villaeroel\nEmail: 15164393476@dummy.com\nPhone: +1 516-439-3476\nDesired Treatment: Weight Loss Injections\nAgent: Carlos Vargas",
+          "$related_module": "Deals",
+          "Start_DateTime": "2026-12-10T15:00:00-05:00",
+          "Event_Title": "Analisis con Dharma- Mirna Villaeroel",
+          "$calendar_booking_event": false,
+          "End_DateTime": "2026-12-10T15:20:00-05:00",
+          "Modified_By": {
+            "name": "Jeuz Vinci Bas",
+            "id": "7692472000000645001",
+            "email": "jvinci@dharmanutritionclinic.com"
+          },
+          "$event_cancelled": false,
+          "$zia_visions": null,
+          "Modified_Time": "2026-12-01T16:52:11-05:00",
+          "$recurrence_id": null,
+          "$meeting_details": null,
+          "$u_id": "fbc3b5f4-9d34-431e-802d-6afeacf5ebbd",
+          "Tag": [],
+          "$send_notification": false,
+          "$approval_state": "approved"
+        }
+      ]
+    },
+    {
+      "deal": {
+        "Desired_treatment": [],
+        "Owner": {
+          "name": "Yaneth rodriguez",
+          "id": "7692472000002527266",
+          "email": "yrodriguez@dharmanutritionclinic.com"
+        },
+        "$currency_symbol": "$",
+        "$field_states": null,
+        "Product": "WLI",
+        "Agent_Notes": null,
+        "Date_Entered_MEDICALLY_APPROVED": null,
+        "$sharing_permission": "full_access",
+        "Record_Creation_Source_ID__s": "0",
+        "Date_entered_LOST": null,
+        "Last_Activity_Time": null,
+        "Amount_Dispute_Won": null,
+        "Account_holder": null,
+        "Deal_Name": "Sellers - Pamela Blanco",
+        "Discount_name": null,
+        "Stage": "Evaluation Scheduled",
+        "$locked_for_me": false,
+        "id": "7692472000002779219",
+        "Chanel": null,
+        "Created_Time": "2026-11-18T14:26:26-05:00",
+        "Agent_Lead_Management": "Yaneth Rodriguez",
+        "Channel": "Call",
+        "Create_Deal": false,
+        "$editable": true,
+        "Payment_Method": null,
+        "Date_entered_EVALUATION_SCHEDULED": null,
+        "Appointment_Status": null,
+        "Date_entered_ICE_BOX": null,
+        "Call_status_nutri_2": null,
+        "Call_status_nutri_1": null,
+        "Call_summary": null,
+        "Date_Entered_Problem": null,
+        "Description_Auto": null,
+        "Amount_Waiting_for_Payment": null,
+        "Direcci_n_del_domicilio": null,
+        "CS_Date_entered_PAID": null,
+        "Created_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Desired_Treatment_Single_Purchase": [],
+        "$zia_owner_assignment": "owner_recommendation_unavailable",
+        "Creation_Source": null,
+        "Date_of_contact": null,
+        "Date_entered_FUTURE_CONTACT": null,
+        "Desired_treatment_Subscription_3": null,
+        "Description": null,
+        "Desired_treatment_Subscription_2": null,
+        "Desired_treatment_Subscription_1": null,
+        "Payment_Notes": null,
+        "Phone_Number": "19418076225",
+        "$layout_id": {
+          "display_label": "New Leads",
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Sub_Pipeline": "New Leads",
+        "Closing_Date": "2020-01-01",
+        "Source": null,
+        "Lead_Classification": null,
+        "Modified_By": {
+          "name": "Jeuz Vinci Bas",
+          "id": "7692472000000645001",
+          "email": "jvinci@dharmanutritionclinic.com"
+        },
+        "Evaluation_date_and_hour_text": null,
+        "Cantidad_producto_1": null,
+        "Associated_Products": null,
+        "Secondary_Contacts": [],
+        "Call_Status": null,
+        "$zia_visions": null,
+        "Installments": 0,
+        "Modified_Time": "2026-11-18T14:26:26-05:00",
+        "Amount_before_installment_fee": null,
+        "Desired_Treatment_Single_Purchase_1": [],
+        "Medical_approval": null,
+        "Paid_Date": "2020-01-01",
+        "Description_Line_Items": null,
+        "Amount": null,
+        "Total_Amount_Payable": 0,
+        "Contact_Name": {
+          "name": "Pamela Blanco",
+          "id": "7692472000002566068"
+        },
+        "Pipeline": {
+          "name": "New Leads",
+          "id": "7692472000001350091"
+        },
+        "Evaluation_date_and_hour": "2026-12-16T10:45:00-05:00",
+        "Contact_Status": null,
+        "Deal_Description_Aggregate": null,
+        "Date_Entered_PAID": null,
+        "Date_entered_NEW_LEAD": null,
+        "Tag": [],
+        "Meeting_type": null,
+        "$approval_state": "approved",
+        "Biological_Sex": null,
+        "$has_more": {
+          "Secondary_Contacts": false
+        }
+      },
+      "events": []
+    }
+  ]
+}
