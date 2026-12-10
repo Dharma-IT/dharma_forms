@@ -29,9 +29,14 @@ function GeneralView({ view = 'general' }: { view?: 'general' | 'no-show' }) {
   const [notice, setNotice] = useState('')
   useEffect(() => {
     const controller = new AbortController()
-    setLoading(true)
-    taskApi(`?${new URLSearchParams({ date: easternDay(), view })}`, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) { setData(value); setOwner(value.ownerId); setApplied(easternDay()) } }).catch(reason => { if (!controller.signal.aborted) setError(reason.message) }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
-    return () => controller.abort()
+    const refresh = () => {
+      setLoading(true); setError('')
+      taskApi(`?${new URLSearchParams({ date: easternDay(), view })}`, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) { setData(value); setOwner(value.ownerId); setApplied(value.date) } }).catch(reason => { if (!controller.signal.aborted) setError(reason.message) }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    }
+    refresh()
+    const onFocus = () => { if (view === 'no-show') refresh() }
+    window.addEventListener('focus', onFocus)
+    return () => { controller.abort(); window.removeEventListener('focus', onFocus) }
   }, [view])
   async function load() {
     setLoading(true); setError(''); setNotice(''); setData(current => current ? { ...current, deals: [] } : null); setApplied('')
@@ -43,21 +48,21 @@ function GeneralView({ view = 'general' }: { view?: 'general' | 'no-show' }) {
     setSaving(current => [...current, deal.id]); setError(''); setNotice('')
     try {
       const value = await taskApi(`/deals/${deal.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: deal.version, classification }) })
-      setData(current => current ? { ...current, deals: current.deals.map(row => row.id === deal.id ? { ...row, ...value } : row) } : null)
+      setData(current => current ? { ...current, deals: current.deals.map(row => row.id === deal.id ? { ...row, ...value } : row).filter(row => view !== 'no-show' || /^no[\s-]*show$/i.test(row.classification)) } : null)
       setNotice(`Lead Classification saved for ${deal.name}: ${classification || 'blank'}.`)
       if (value.auditWarning) setError(value.auditWarning)
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Unable to save. Fetch the list to review Bigin before retrying.') }
     finally { setSaving(current => current.filter(id => id !== deal.id)) }
   }
   return <div className="tasks-general">
-    <form className="tasks-filters" onSubmit={event => { event.preventDefault(); void load() }}>
-      <label>{view === 'no-show' ? 'Follow-up day (Eastern Time)' : 'Evaluation day (Eastern Time)'}<input type="date" required value={date} disabled={loading || saving.length > 0} onChange={event => setDate(event.target.value)} /></label>
+    {view === 'general' && <form className="tasks-filters" onSubmit={event => { event.preventDefault(); void load() }}>
+      <label>Evaluation day (Eastern Time)<input type="date" required value={date} disabled={loading || saving.length > 0} onChange={event => setDate(event.target.value)} /></label>
       <label>Agent<select value={owner || ''} disabled={loading || saving.length > 0} onChange={event => setOwner(event.target.value)}>{data?.canViewAll && <option value="">All agents</option>}{data?.agents.map(agent => <option key={agent.id} value={agent.id}>{agent.name}</option>)}</select></label>
       <button type="submit" disabled={loading || saving.length > 0}>{loading ? 'Loading?' : 'Fetch deals'}</button>
-    </form>
+    </form>}
     {error && <p className="tasks-error" role="alert">{error}</p>}
     {notice && <p className="tasks-notice" role="status">{notice}</p>}
-    <p className="tasks-results" role="status">{loading ? 'Loading evaluation deals...' : applied ? `${data?.deals.length || 0} deals for ${applied} / Eastern Time / New Leads and Customer Service` : 'Choose a day and fetch deals.'}</p>
+    <p className="tasks-results" role="status">{loading ? 'Loading evaluation deals...' : applied ? `${data?.deals.length || 0} deals for ${applied} / Eastern Time / New Leads and Customer Service` : view === 'no-show' ? 'Loading yesterday?s No Show evaluations...' : 'Choose a day and fetch deals.'}</p>
     {!loading && applied && !data?.deals.length && <div className="tasks-empty"><h3>No deals found</h3><p>No deals match this day and agent.</p></div>}
     {!!data?.deals.length && <div className="tasks-table-wrap"><table className="tasks-table"><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Evaluation date &amp; time</th><th scope="col">Deal owner / Pipeline</th><th scope="col">Booked by</th><th scope="col">Lead Classification</th></tr></thead><tbody>{data.deals.map(deal => <tr key={deal.id}><td><strong>{deal.name}</strong><small>{deal.dealName}</small></td><td>{deal.email ? <a href={`mailto:${deal.email}`}>{deal.email}</a> : 'No email'}</td><td><time dateTime={deal.evaluationTime}>{evaluationDate(deal.evaluationTime)}</time></td><td>{deal.owner}<small>{deal.pipeline}</small></td><td>{deal.bookedBy || 'Not set'}</td><td><select aria-label={`Lead Classification for ${deal.dealName} (${deal.id})`} value={deal.classification} disabled={loading || saving.includes(deal.id)} onChange={event => void save(deal, event.target.value)}><option value="">Blank</option>{deal.classification && !deal.options.some(option => option.value === deal.classification) && <option value={deal.classification}>{deal.classification}</option>}{deal.options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select>{saving.includes(deal.id) && <small role="status">Saving...</small>}</td></tr>)}</tbody></table></div>}
     <p className="tasks-results">Classification changes save directly to Bigin. Select Blank to clear a value.</p>
@@ -108,7 +113,7 @@ function TasksWorkspace() {
       <aside className="tasks-sidebar"><h2>Task views</h2><nav aria-label="Task views">{views.map(item => <button key={item.id} type="button" aria-current={selected === item.id ? 'page' : undefined} onClick={() => setSelected(item.id)}><span aria-hidden="true">{item.id === 'general' ? '01' : '02'}</span>{item.label}</button>)}</nav></aside>
       <section className="tasks-content" aria-labelledby="tasks-view-title">
         <header><span className="tasks-scope">New Leads + Customer Service</span><h2 id="tasks-view-title">{view.label}</h2><p>{view.description}</p></header>
-        {selected === 'no-show' && <p>Shows deals classified No Show with an evaluation date before the selected follow-up day, Eastern Time. Changes made directly in Bigin are included.</p>}<GeneralView key={selected} view={selected} />
+        {selected === 'no-show' && <p>Automatically shows yesterday?s evaluations classified No Show, in Eastern Time. Changes made directly in Bigin are included.</p>}<GeneralView key={selected} view={selected} />
       </section>
     </div>
   </main>

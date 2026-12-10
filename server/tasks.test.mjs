@@ -64,18 +64,19 @@ test('rejects stale versions, invalid options, unsupported pipelines and readbac
   assert.equal(saved.classification,'');assert.equal(writes,1)
  })
 
-test('No Show uses past evaluation dates without Notes requests, including direct Bigin changes', async () => {
+test('No Show automatically uses yesterday in Eastern Time, ignores requested dates and includes direct Bigin changes', async () => {
  const metadata = async () => ({ pipelines: [{id:'10',name:'New Leads',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'No Show'}]}]}] })
  const request = async path => {
   assert.ok(!path.includes('/Notes'), 'No Show reads must not depend on notes')
   if(path.startsWith('Contacts?')) return {data:[]}
   const criteria=new URLSearchParams(path.split('?')[1]).get('criteria')
-  assert.match(criteria,/Evaluation_date_and_hour:less_than:/)
+  assert.match(criteria,/Evaluation_date_and_hour:between:/)
   return {data:[
    {...raw,Lead_Classification:'No Show',Modified_Time:'2026-12-10T20:00:00Z'},
    {...raw,id:'21',Owner:{id:'51'},Lead_Classification:'No Show'},
    {...raw,id:'22',Lead_Classification:'No Show',Evaluation_date_and_hour:'2026-12-09T00:00:00-05:00'},
    {...raw,id:'23',Lead_Classification:'No Show',Evaluation_date_and_hour:'2026-12-08T23:59:59-05:00'},
+   {...raw,id:'26',Lead_Classification:'No Show',Evaluation_date_and_hour:'2026-12-07T23:59:59-05:00'},
    {...raw,id:'24',Lead_Classification:'Cancelled'},
    {...raw,id:'25',Lead_Classification:'No Show',Evaluation_date_and_hour:null}
   ]}
@@ -83,8 +84,8 @@ test('No Show uses past evaluation dates without Notes requests, including direc
  const list=(date,email,now='2026-12-09T05:00:00Z')=>listTasks(date,'',{email},request,metadata,users,'no-show',new Date(now))
  assert.deepEqual((await list('2026-12-09','admin@dharma.com')).deals.map(d=>d.id),['20','21','23'])
  assert.deepEqual((await list('2026-12-09','agent@example.com')).deals.map(d=>d.id),['20','23'])
- assert.equal((await list('2026-12-08','admin@dharma.com')).deals.length,0)
- assert.equal((await list('2026-12-09','admin@dharma.com','2026-12-09T04:59:00Z')).deals.length,0)
+ assert.equal((await list('2026-12-08','admin@dharma.com')).deals.length,3)
+ assert.deepEqual((await list('2026-12-09','admin@dharma.com','2026-12-09T04:59:00Z')).deals.map(d=>d.id),['26'])
  assert.equal((await list('2026-12-12','admin@dharma.com')).deals.length,3)
 })
 

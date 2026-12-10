@@ -27,6 +27,11 @@ const easternDate = value => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Ameri
 
 export async function listTasks(date, ownerId, actor, request = biginRequest, metadata = getFormMetadata, users = getBiginUsers, view = 'general', now = new Date()) {
   if (!['general', 'no-show'].includes(view)) throw new Error('Choose a valid task view.')
+  if (view === 'no-show') {
+    const yesterday = new Date(`${easternDate(now)}T12:00:00Z`)
+    yesterday.setUTCDate(yesterday.getUTCDate() - 1)
+    date = yesterday.toISOString().slice(0, 10)
+  }
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error('Choose a valid evaluation date.')
   const [meta, agents] = await Promise.all([metadata(request), users(request)])
   const access = taskAccess(actor, agents)
@@ -38,9 +43,7 @@ export async function listTasks(date, ownerId, actor, request = biginRequest, me
   const start = easternInstant(`${date}T00:00`), end = easternInstant(`${next.toISOString().slice(0,10)}T00:00`)
   const noShowValues = [...new Set(meta.pipelines.flatMap(p => options(classificationField(p)).filter(o => noShow(o.value) || noShow(o.label)).map(o => o.value)))]
   if (view === 'no-show' && !noShowValues.length) return { date, ownerId: selectedOwner, agents: visibleAgents, canViewAll: access.canViewAll, deals: [] }
-  const clauses = noShowValues.map(value => `(Lead_Classification:equals:${value})`)
-  const cutoff = easternInstant(`${date < easternDate(now) ? date : easternDate(now)}T00:00`)
-  const criteria = view === 'no-show' ? `(${clauses.reduce((a,b)=>`(${a}or${b})`)}and(Evaluation_date_and_hour:less_than:${cutoff}))` : `(Evaluation_date_and_hour:between:${start},${end})`
+  const criteria = `(Evaluation_date_and_hour:between:${start},${end})`
   const deals = []
   for (let page = 1; ; page++) {
     const result = await request(`Pipelines/search?${new URLSearchParams({ criteria, fields: 'Deal_Name,Contact_Name,Email,Owner,Agent_Lead_Management,Pipeline,Evaluation_date_and_hour,Lead_Classification,Modified_Time', per_page: '200', page: String(page) })}`)
@@ -48,8 +51,8 @@ export async function listTasks(date, ownerId, actor, request = biginRequest, me
       const pipeline = meta.pipelines.find(p => p.id === (d.Pipeline?.id || d.Layout?.id))
       const evaluation = Date.parse(d.Evaluation_date_and_hour)
       if (!pipeline || (selectedOwner && d.Owner?.id !== selectedOwner)) continue
-      if (view === 'general' && (evaluation < Date.parse(start) || evaluation >= Date.parse(end) || !Number.isFinite(evaluation))) continue
-      if (view === 'no-show' && (!noShowValues.includes(d.Lead_Classification) || !Number.isFinite(evaluation) || evaluation >= Date.parse(cutoff))) continue
+      if (evaluation < Date.parse(start) || evaluation >= Date.parse(end) || !Number.isFinite(evaluation)) continue
+      if (view === 'no-show' && (!noShowValues.includes(d.Lead_Classification))) continue
       deals.push({ id: d.id, name: d.Contact_Name?.name || d.Deal_Name, dealName: d.Deal_Name, email: d.Email || '', contactId: d.Contact_Name?.id, evaluationTime: d.Evaluation_date_and_hour, pipeline: pipeline.name, owner: d.Owner?.name || '', bookedBy: typeof d.Agent_Lead_Management === 'object' ? d.Agent_Lead_Management?.name || '' : String(d.Agent_Lead_Management || ''), classification: clean(d.Lead_Classification), options: options(classificationField(pipeline)), version: d.Modified_Time })
     }
     if (!result.info?.more_records) break
