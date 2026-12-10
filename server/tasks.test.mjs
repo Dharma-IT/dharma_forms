@@ -64,37 +64,29 @@ test('rejects stale versions, invalid options, unsupported pipelines and readbac
   assert.equal(saved.classification,'');assert.equal(writes,1)
  })
 
-test('No Show follow-ups start next Eastern day, survive later edits, and enforce ownership', async () => {
+test('No Show uses past evaluation dates without Notes requests, including direct Bigin changes', async () => {
  const metadata = async () => ({ pipelines: [{id:'10',name:'New Leads',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'No Show'}]}]}] })
  const request = async path => {
-  if(path.includes('/Notes?')) return {data:[{Note_Title:'Dharma Forms: marked No Show',Note_Content:'2026-12-09T04:30:00Z'}]}
+  assert.ok(!path.includes('/Notes'), 'No Show reads must not depend on notes')
   if(path.startsWith('Contacts?')) return {data:[]}
-  return {data:[{...raw,Lead_Classification:'No Show',Modified_Time:'2026-12-10T20:00:00Z'},{...raw,id:'21',Owner:{id:'51'},Lead_Classification:'No Show'}]}
+  const criteria=new URLSearchParams(path.split('?')[1]).get('criteria')
+  assert.match(criteria,/Evaluation_date_and_hour:less_than:/)
+  return {data:[
+   {...raw,Lead_Classification:'No Show',Modified_Time:'2026-12-10T20:00:00Z'},
+   {...raw,id:'21',Owner:{id:'51'},Lead_Classification:'No Show'},
+   {...raw,id:'22',Lead_Classification:'No Show',Evaluation_date_and_hour:'2026-12-09T00:00:00-05:00'},
+   {...raw,id:'23',Lead_Classification:'No Show',Evaluation_date_and_hour:'2026-12-08T23:59:59-05:00'},
+   {...raw,id:'24',Lead_Classification:'Cancelled'},
+   {...raw,id:'25',Lead_Classification:'No Show',Evaluation_date_and_hour:null}
+  ]}
  }
- const list = (date,actor,now) => listTasks(date,'',actor,request,metadata,users,'no-show',new Date(now))
- assert.equal((await list('2026-12-08',{email:'admin@dharma.com'},'2026-12-09T04:59:00Z')).deals.length,0)
- assert.equal((await list('2026-12-09',{email:'admin@dharma.com'},'2026-12-09T05:00:00Z')).deals.length,2)
- assert.equal((await list('2026-12-10',{email:'agent@example.com'},'2026-12-10T15:00:00Z')).deals.length,1)
- assert.equal((await list('2026-12-09',{email:'admin@dharma.com'},'2026-12-09T04:59:00Z')).deals.length,0)
- const empty = await listTasks('2026-12-10','',{email:'admin@dharma.com'},async path=>path.includes('/Notes?')?{data:[]}:await request(path),metadata,users,'no-show',new Date('2026-12-10T15:00:00Z'))
- assert.equal(empty.deals.length,0)
+ const list=(date,email,now='2026-12-09T05:00:00Z')=>listTasks(date,'',{email},request,metadata,users,'no-show',new Date(now))
+ assert.deepEqual((await list('2026-12-09','admin@dharma.com')).deals.map(d=>d.id),['20','21','23'])
+ assert.deepEqual((await list('2026-12-09','agent@example.com')).deals.map(d=>d.id),['20','23'])
+ assert.equal((await list('2026-12-08','admin@dharma.com')).deals.length,0)
+ assert.equal((await list('2026-12-09','admin@dharma.com','2026-12-09T04:59:00Z')).deals.length,0)
+ assert.equal((await list('2026-12-12','admin@dharma.com')).deals.length,3)
 })
-
-test('marking No Show records a durable timestamp only on a new transition', async () => {
- const metadata=async()=>({pipelines:[{id:'10',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'No Show'}]}]}]})
- let saved=false,notes=0
- const request=async(path,method,body)=>{
-  if(method==='PUT'){saved=true;return {data:[{code:'SUCCESS'}]}}
-  if(method==='POST'){notes++;assert.equal(body.data[0].Note_Title,'Dharma Forms: marked No Show');assert.ok(Number.isFinite(Date.parse(body.data[0].Note_Content)));return {data:[{code:'SUCCESS'}]}}
-  return {data:[{...raw,Lead_Classification:saved?'No Show':null}]}
- }
- await updateTask({id:'20',version:'version1',classification:'No Show'},request,metadata,{email:'admin@dharma.com'},users)
- assert.equal(notes,1)
- const repeated=async(path,method,body)=>path.includes('/Notes?')?{data:[{Note_Title:'Dharma Forms: marked No Show',Note_Content:'2026-12-08T12:00:00Z'}]}:request(path,method,body)
- await updateTask({id:'20',version:'version1',classification:'No Show'},repeated,metadata,{email:'admin@dharma.com'},users)
- assert.equal(notes,1)
-})
-
 
 test('classification audit records actual changes, signed-in identity and Eastern timestamp', async () => {
  let calls=0
