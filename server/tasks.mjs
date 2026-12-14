@@ -30,6 +30,7 @@ export async function listTasks(date, ownerId, actor, request = biginRequest, me
   if (view === 'no-show') {
     const yesterday = new Date(`${easternDate(now)}T12:00:00Z`)
     yesterday.setUTCDate(yesterday.getUTCDate() - 1)
+    if (yesterday.getUTCDay() === 0) yesterday.setUTCDate(yesterday.getUTCDate() - 1)
     date = yesterday.toISOString().slice(0, 10)
   }
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error('Choose a valid evaluation date.')

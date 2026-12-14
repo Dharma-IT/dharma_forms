@@ -89,6 +89,26 @@ test('No Show automatically uses yesterday in Eastern Time, ignores requested da
  assert.equal((await list('2026-12-12','admin@dharma.com')).deals.length,3)
 })
 
+test('No Show skips Sunday using the Eastern calendar date and queries Saturday only', async () => {
+ for (const [now, expected] of [
+  ['2026-12-14T05:00:00Z', '2026-12-12'],
+  ['2026-12-14T04:59:00Z', '2026-12-12'],
+  ['2026-12-15T05:00:00Z', '2026-12-14'],
+  ['2027-03-15T04:00:00Z', '2027-03-13'],
+ ]) {
+  const request = async path => {
+   const criteria = new URLSearchParams(path.split('?')[1]).get('criteria')
+   const next = new Date(`${expected}T12:00:00Z`)
+   next.setUTCDate(next.getUTCDate() + 1)
+   assert.equal(criteria, `(Evaluation_date_and_hour:between:${expected}T05:00:00+00:00,${next.toISOString().slice(0,10)}T05:00:00+00:00)`)
+   return {data:[]}
+  }
+  const metadata = async () => ({pipelines:[{id:'10',fields:[{api_name:'Lead_Classification',data_type:'picklist',pick_list_values:[{actual_value:'No Show'}]}]}]})
+  const result = await listTasks('2026-12-13', '', {email:'admin@dharma.com'}, request, metadata, users, 'no-show', new Date(now))
+  assert.equal(result.date, expected)
+ }
+})
+
 test('classification audit records actual changes, signed-in identity and Eastern timestamp', async () => {
  let calls=0
  const request=async(path,method,body)=>{

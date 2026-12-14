@@ -113,7 +113,7 @@ function TasksWorkspace() {
       <aside className="tasks-sidebar"><h2>Task views</h2><nav aria-label="Task views">{views.map(item => <button key={item.id} type="button" aria-current={selected === item.id ? 'page' : undefined} onClick={() => setSelected(item.id)}><span aria-hidden="true">{item.id === 'general' ? '01' : '02'}</span>{item.label}</button>)}</nav></aside>
       <section className="tasks-content" aria-labelledby="tasks-view-title">
         <header><span className="tasks-scope">New Leads + Customer Service</span><h2 id="tasks-view-title">{view.label}</h2><p>{view.description}</p></header>
-        {selected === 'no-show' && <p>Automatically shows yesterday?s evaluations classified No Show, in Eastern Time. Changes made directly in Bigin are included.</p>}<GeneralView key={selected} view={selected} />
+        {selected === 'no-show' && <p>Automatically shows the previous day's evaluations classified No Show, using Saturday when yesterday is Sunday, in Eastern Time. Changes made directly in Bigin are included.</p>}<GeneralView key={selected} view={selected} />
       </section>
     </div>
   </main>
